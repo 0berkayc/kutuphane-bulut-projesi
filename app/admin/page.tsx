@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { formatDate, formatTL } from "@/lib/format";
 import { daysLate, fineFor, now } from "@/lib/rules";
+import { pendingRequestWhere } from "@/lib/requests";
 
 function Stat({ label, value, tone = "default", href }: { label: string; value: string | number; tone?: "default" | "warn" | "bad"; href?: string }) {
   const tones = {
@@ -29,7 +30,7 @@ export default async function AdminHome() {
     prisma.copy.count({ where: { isActive: true } }),
     prisma.loan.count({ where: active }),
     prisma.loan.count({ where: { ...active, dueDate: { lt: now() } } }),
-    prisma.extensionRequest.count({ where: { status: "PENDING" } }),
+    prisma.extensionRequest.count({ where: pendingRequestWhere }),
     prisma.fine.aggregate({ where: { paidAt: null }, _sum: { amount: true }, _count: true }),
     prisma.loan.findMany({
       where: { ...active, dueDate: { lt: now() } },

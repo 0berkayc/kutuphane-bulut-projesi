@@ -2,6 +2,9 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { formatDate, formatShortDate } from "@/lib/format";
 import { DAY_MS, EXTENSION_DAYS } from "@/lib/rules";
+import { pendingRequestWhere } from "@/lib/requests";
+import { approveExtension, rejectExtension } from "@/app/actions/admin";
+import ActionButton from "@/components/ActionButton";
 
 const include = {
   loan: { include: { user: true, copy: { include: { book: true } } } },
@@ -18,7 +21,7 @@ export default async function AdminRequestsPage() {
   await requireAdmin();
 
   const [pending, decided] = await Promise.all([
-    prisma.extensionRequest.findMany({ where: { status: "PENDING" }, include, orderBy: { requestedAt: "asc" } }),
+    prisma.extensionRequest.findMany({ where: pendingRequestWhere, include, orderBy: { requestedAt: "asc" } }),
     prisma.extensionRequest.findMany({
       where: { status: { not: "PENDING" } },
       include,
@@ -52,20 +55,17 @@ export default async function AdminRequestsPage() {
                     </p>
                   </div>
                   <div className="flex gap-2">
-                    <button
-                      type="button"
-                      disabled
-                      className="rounded-md bg-emerald-800 px-3 py-1.5 text-sm text-white disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      Onayla
-                    </button>
-                    <button
-                      type="button"
-                      disabled
-                      className="rounded-md border border-stone-300 px-3 py-1.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      Reddet
-                    </button>
+                    <ActionButton
+                      action={approveExtension.bind(null, req.id)}
+                      label="Onayla"
+                      variant="primary"
+                      confirmText={`"${req.loan.copy.book.title}" için süre ${formatDate(newDue)} tarihine uzatılsın mı?`}
+                    />
+                    <ActionButton
+                      action={rejectExtension.bind(null, req.id)}
+                      label="Reddet"
+                      confirmText="Talep reddedilsin mi?"
+                    />
                   </div>
                 </li>
               );

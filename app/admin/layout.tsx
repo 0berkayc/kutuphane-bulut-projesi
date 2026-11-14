@@ -1,10 +1,11 @@
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
+import { pendingRequestWhere } from "@/lib/requests";
 import AdminNav from "@/components/AdminNav";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   await requireAdmin();
-  const pendingRequests = await prisma.extensionRequest.count({ where: { status: "PENDING" } });
+  const pendingRequests = await prisma.extensionRequest.count({ where: pendingRequestWhere });
 
   return (
     <div>

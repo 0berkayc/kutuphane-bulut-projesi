@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { borrowBlocker } from "@/lib/borrowing";
@@ -60,4 +61,36 @@ export async function borrowBook(bookId: number, _prev: BorrowState, _formData: 
   }
 
   redirect(`/profile?borrowed=${encodeURIComponent(code)}`);
+}
+
+type ActionResult = { error?: string } | undefined;
+
+/** Üye, kendi aktif ödüncü için uzatma talebi açar. Karar admine aittir. */
+export async function requestExtension(loanId: number): Promise<ActionResult> {
+  const user = await requireUser();
+  if (user.role !== "USER") return { error: "Yönetici hesabıyla uzatma talep edilemez." };
+  if (!Number.isInteger(loanId) || loanId <= 0) return { error: "Geçersiz kayıt." };
+
+  // Yalnızca kendi ödüncü için talep açabilir (userId koşulu)
+  const loan = await prisma.loan.findFirst({
+    where: { id: loanId, userId: user.id, returnedAt: null, cancelledAt: null },
+    select: {
+      extended: true,
+      dueDate: true,
+      extensionRequests: { where: { status: "PENDING" }, select: { id: true } },
+    },
+  });
+  if (!loan) return { error: "Ödünç kaydı bulunamadı." };
+  if (loan.extended) return { error: "Bu ödüncün süresi zaten bir kez uzatıldı." };
+  if (loan.dueDate < now()) return { error: "Süresi geçmiş kitap için uzatma talep edilemez." };
+  if (loan.extensionRequests.length > 0) return { error: "Bu ödünç için bekleyen bir talebin zaten var." };
+
+  try {
+    await prisma.extensionRequest.create({ data: { loanId } });
+  } catch (e) {
+    // iki istek aynı anda gelirse veritabanındaki "ödünç başına tek bekleyen talep" kuralı devreye girer
+    if (isUniqueViolation(e)) return { error: "Bu ödünç için bekleyen bir talebin zaten var." };
+    throw e;
+  }
+  revalidatePath("/profile");
 }

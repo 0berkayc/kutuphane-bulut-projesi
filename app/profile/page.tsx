@@ -2,8 +2,10 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { formatDate, formatShortDate, formatTL } from "@/lib/format";
-import { MAX_ACTIVE_LOANS, daysLate, daysLeft, fineFor } from "@/lib/rules";
+import { EXTENSION_DAYS, MAX_ACTIVE_LOANS, daysLate, daysLeft, fineFor } from "@/lib/rules";
 import BookCover from "@/components/BookCover";
+import ActionButton from "@/components/ActionButton";
+import { requestExtension } from "@/app/actions/loans";
 
 export default async function ProfilePage(props: PageProps<"/profile">) {
   const user = await requireUser();
@@ -155,13 +157,11 @@ export default async function ProfilePage(props: PageProps<"/profile">) {
                         <span className="text-stone-500">Gecikmiş kitap için uzatma istenemez.</span>
                       ) : (
                         <>
-                          <button
-                            type="button"
-                            disabled
-                            className="rounded-md border border-stone-300 px-3 py-1.5 text-sm disabled:cursor-not-allowed disabled:opacity-50"
-                          >
-                            Uzatma talep et
-                          </button>
+                          <ActionButton
+                            action={requestExtension.bind(null, loan.id)}
+                            label="Uzatma talep et"
+                            confirmText={`Uzatma talebi gönderilsin mi? Kütüphaneci onaylarsa süre ${EXTENSION_DAYS} gün uzar. Her ödünç için yalnızca bir kez talep edilebilir.`}
+                          />
                           {request?.status === "REJECTED" && (
                             <span className="ml-3 text-stone-500">Önceki talebin reddedildi.</span>
                           )}
