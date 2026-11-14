@@ -1,0 +1,14 @@
+# Aşama 1: yalnızca veritabanı. Web servisi Dockerize edilince eklenecek.
+services:
+  db:
+    image: postgres:16
+    container_name: kutuphane-db
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

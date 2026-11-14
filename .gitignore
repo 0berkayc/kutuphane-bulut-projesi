@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# env (gerçek ayarlar commit edilmez)
+.env
+.env.local
+.env.*.local
+
+# os / editor
+.DS_Store
+.vscode/
+.idea/
+
+# logs
+npm-debug.log*
+*.log
+
+# docker
+postgres-data/
