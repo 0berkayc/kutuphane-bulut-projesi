@@ -1,7 +1,6 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
+// Kütüphane Ödünç Takip Sistemi - veri modeli
+// Not: "müsait kopya", "gecikmiş ödünç" gibi durumlar ayrı alanlarda saklanmaz,
+// Loan tablosundaki tarihlerden hesaplanır (tutarsızlık riskini önlemek için).
 
 generator client {
   provider = "prisma-client"
@@ -10,4 +9,119 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum ExtensionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now())
+
+  loans Loan[]
+  fines Fine[]
+
+  @@map("users")
+}
+
+model Category {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  books Book[]
+
+  @@map("categories")
+}
+
+model Book {
+  id          Int      @id @default(autoincrement())
+  title       String
+  author      String
+  description String?
+  categoryId  Int
+  createdAt   DateTime @default(now())
+
+  category Category @relation(fields: [categoryId], references: [id])
+  copies   Copy[]
+
+  @@index([title])
+  @@index([author])
+  @@index([categoryId])
+  @@map("books")
+}
+
+// Bir kitabın her fiziksel nüshası. Kod, nüshanın üzerine yazılan benzersiz koddur (ör. KTP-0021).
+model Copy {
+  id       Int     @id @default(autoincrement())
+  code     String  @unique
+  bookId   Int
+  isActive Boolean @default(true) // kayıp/hasarlı nüsha dolaşımdan çıkarılabilir
+
+  book  Book   @relation(fields: [bookId], references: [id])
+  loans Loan[]
+
+  @@index([bookId])
+  @@map("copies")
+}
+
+model Loan {
+  id          Int       @id @default(autoincrement())
+  userId      Int
+  copyId      Int
+  borrowedAt  DateTime  @default(now())
+  dueDate     DateTime
+  returnedAt  DateTime? // admin iade aldığında dolar
+  cancelledAt DateTime? // üye kitabı almadıysa admin kaydı iptal eder
+  extended    Boolean   @default(false) // tek uzatma hakkı
+
+  user              User               @relation(fields: [userId], references: [id])
+  copy              Copy               @relation(fields: [copyId], references: [id])
+  extensionRequests ExtensionRequest[]
+  fine              Fine?
+
+  @@index([userId])
+  @@index([copyId])
+  @@map("loans")
+}
+
+model ExtensionRequest {
+  id          Int             @id @default(autoincrement())
+  loanId      Int
+  status      ExtensionStatus @default(PENDING)
+  requestedAt DateTime        @default(now())
+  decidedAt   DateTime?
+
+  loan Loan @relation(fields: [loanId], references: [id])
+
+  @@index([loanId])
+  @@index([status])
+  @@map("extension_requests")
+}
+
+// Gecikme cezası: iade alınırken hesaplanır (gün başına 2 TL). Ödeme elden yapılır, admin "ödendi" işaretler.
+model Fine {
+  id        Int       @id @default(autoincrement())
+  loanId    Int       @unique
+  userId    Int
+  daysLate  Int
+  amount    Int // TL
+  createdAt DateTime  @default(now())
+  paidAt    DateTime?
+
+  loan Loan @relation(fields: [loanId], references: [id])
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@map("fines")
 }
