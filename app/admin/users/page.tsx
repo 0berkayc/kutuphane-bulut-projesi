@@ -3,13 +3,13 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
 import { formatDate, formatTL } from "@/lib/format";
 import { daysLate, daysLeft, fineFor } from "@/lib/rules";
+import { cancelLoan, markFinePaid, returnLoan } from "@/app/actions/admin";
+import ActionButton from "@/components/ActionButton";
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 const field =
   "rounded-md border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700";
-const disabledBtn =
-  "rounded-md border border-stone-300 px-3 py-1.5 text-sm disabled:cursor-not-allowed disabled:opacity-50";
 
 export default async function AdminUsersPage(props: PageProps<"/admin/users">) {
   await requireAdmin();
@@ -121,9 +121,22 @@ export default async function AdminUsersPage(props: PageProps<"/admin/users">) {
                                 {left === 0 ? "Son gün bugün" : `${left} gün kaldı`}
                               </span>
                             )}
-                            <button type="button" disabled className={disabledBtn}>
-                              İade al
-                            </button>
+                            <ActionButton
+                              action={returnLoan.bind(null, loan.id)}
+                              label="İade al"
+                              variant="primary"
+                              confirmText={
+                                late > 0
+                                  ? `"${loan.copy.book.title}" iade alınsın mı?\n${late} gün gecikme nedeniyle ${formatTL(fineFor(late))} ceza oluşturulacak.`
+                                  : `"${loan.copy.book.title}" iade alınsın mı?`
+                              }
+                            />
+                            <ActionButton
+                              action={cancelLoan.bind(null, loan.id)}
+                              label="Kaydı iptal et"
+                              variant="subtle"
+                              confirmText={`"${loan.copy.book.title}" ödünç kaydı iptal edilsin mi?\nÜye kitabı almadıysa kullan. Ceza oluşmaz, nüsha tekrar müsait olur.`}
+                            />
                           </div>
                         </li>
                       );
@@ -140,9 +153,11 @@ export default async function AdminUsersPage(props: PageProps<"/admin/users">) {
                           <span>
                             {fine.loan.copy.book.title} · {fine.daysLate} gün · {formatTL(fine.amount)}
                           </span>
-                          <button type="button" disabled className={disabledBtn}>
-                            Ödendi olarak işaretle
-                          </button>
+                          <ActionButton
+                            action={markFinePaid.bind(null, fine.id)}
+                            label="Ödendi olarak işaretle"
+                            confirmText={`${formatTL(fine.amount)} ceza elden ödendi olarak işaretlensin mi?`}
+                          />
                         </li>
                       ))}
                     </ul>
