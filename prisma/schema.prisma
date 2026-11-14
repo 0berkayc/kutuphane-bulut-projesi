@@ -49,6 +49,7 @@ model Book {
   title       String
   author      String
   description String?
+  coverUrl    String? // kapak resmi adresi; boşsa yer tutucu kapak çizilir
   categoryId  Int
   createdAt   DateTime @default(now())
 
