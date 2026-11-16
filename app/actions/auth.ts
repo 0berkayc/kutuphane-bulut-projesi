@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
+import { validateEmail } from "@/lib/email";
 import { checkLock, clearFailures, recordFailure } from "@/lib/rate-limit";
 import { createSession, deleteSession } from "@/lib/session";
 
@@ -18,7 +19,6 @@ export type AuthState =
     }
   | undefined;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_PASSWORD_BYTES = 72; // bcrypt bundan fazlasını sessizce keser
 
 const tooLong = (password: string) => Buffer.byteLength(password, "utf8") > MAX_PASSWORD_BYTES;
@@ -44,7 +44,8 @@ export async function register(_prev: AuthState, formData: FormData): Promise<Au
   const keep = { name, email };
 
   if (name.length < 2) return { ...keep, error: "Ad soyad en az 2 karakter olmalı." };
-  if (!EMAIL_RE.test(email) || email.length > 254) return { ...keep, error: "Geçerli bir e-posta adresi girin." };
+  const emailError = validateEmail(email);
+  if (emailError) return { ...keep, error: emailError };
   if (password.length < 8) return { ...keep, error: "Şifre en az 8 karakter olmalı." };
   if (tooLong(password)) return { ...keep, error: `Şifre en fazla ${MAX_PASSWORD_BYTES} karakter olabilir.` };
   if (password !== confirm) return { ...keep, error: "Şifreler birbiriyle eşleşmiyor." };
