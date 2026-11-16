@@ -28,6 +28,7 @@ model User {
   email        String   @unique
   passwordHash String
   role         Role     @default(USER)
+  tokenVersion Int      @default(0) // şifre değişince artar; eski oturum çerezleri geçersiz olur
   createdAt    DateTime @default(now())
 
   loans Loan[]
@@ -125,4 +126,17 @@ model Fine {
 
   @@index([userId])
   @@map("fines")
+}
+
+// Hatalı giriş / şifre doğrulama denemelerini sayar. Anahtar: "login:<e-posta>" veya "password:<üye id>".
+// Kullanıcı tablosundan ayrı tutulur: olmayan e-postalar da aynı şekilde sınırlanır,
+// böylece "bu hesap kilitlendi" mesajı hesabın var olduğunu ele vermez.
+model AuthAttempt {
+  key          String    @id
+  failedCount  Int       @default(0)
+  lockedUntil  DateTime?
+  lastFailedAt DateTime  @default(now())
+
+  @@index([lastFailedAt])
+  @@map("auth_attempts")
 }

@@ -3,7 +3,8 @@ import { SignJWT, jwtVerify } from "jose";
 export const SESSION_COOKIE = "session";
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 7; // 7 gün (saniye)
 
-export type SessionPayload = { userId: number; role: "USER" | "ADMIN" };
+// v: kullanıcının tokenVersion değeri. Şifre değişince artar, eski çerezler geçersiz olur.
+export type SessionPayload = { userId: number; role: "USER" | "ADMIN"; v: number };
 
 function getKey() {
   const secret = process.env.SESSION_SECRET;
@@ -26,9 +27,9 @@ export async function verifySession(token: string | undefined): Promise<SessionP
   const key = getKey(); // ayar eksikse sessizce null dönmesin, hata fırlatsın
   try {
     const { payload } = await jwtVerify(token, key, { algorithms: ["HS256"] });
-    if (typeof payload.userId !== "number") return null;
+    if (typeof payload.userId !== "number" || typeof payload.v !== "number") return null;
     if (payload.role !== "USER" && payload.role !== "ADMIN") return null;
-    return { userId: payload.userId, role: payload.role };
+    return { userId: payload.userId, role: payload.role, v: payload.v };
   } catch {
     return null; // süresi dolmuş veya imzası geçersiz
   }

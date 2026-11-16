@@ -8,10 +8,13 @@ import { readSession } from "./session";
 export const getCurrentUser = cache(async () => {
   const session = await readSession();
   if (!session) return null;
-  return prisma.user.findUnique({
+  const user = await prisma.user.findUnique({
     where: { id: session.userId },
-    select: { id: true, name: true, email: true, role: true },
+    select: { id: true, name: true, email: true, role: true, tokenVersion: true },
   });
+  // Şifre değiştirilmişse eski oturumlar (farklı sürüm) geçersizdir
+  if (!user || user.tokenVersion !== session.v) return null;
+  return user;
 });
 
 export async function requireUser() {

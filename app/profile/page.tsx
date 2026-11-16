@@ -45,6 +45,9 @@ export default async function ProfilePage(props: PageProps<"/profile">) {
         <p className="mt-1 text-stone-600">
           {user.name} · {user.email}
         </p>
+        <Link href="/profile/password" className="mt-2 inline-block text-sm text-emerald-800 underline">
+          Şifre değiştir
+        </Link>
       </div>
 
       {justBorrowed && (

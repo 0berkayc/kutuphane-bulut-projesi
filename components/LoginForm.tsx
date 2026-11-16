@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { login } from "@/app/actions/auth";
+import RetryCountdown from "./RetryCountdown";
 
 const input =
   "w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700";
@@ -13,7 +14,7 @@ export default function LoginForm() {
     <form action={action} className="space-y-4">
       {state?.error && (
         <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
-          {state.error}
+          {state.retryAfter ? <RetryCountdown key={state.at} seconds={state.retryAfter} /> : state.error}
         </p>
       )}
       <div>

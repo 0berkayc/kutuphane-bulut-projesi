@@ -3,11 +3,38 @@
 import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { requireUser } from "@/lib/auth";
+import { checkLock, clearFailures, recordFailure } from "@/lib/rate-limit";
 import { createSession, deleteSession } from "@/lib/session";
 
-export type AuthState = { error?: string; name?: string; email?: string } | undefined;
+export type AuthState =
+  | {
+      error?: string;
+      success?: string;
+      name?: string;
+      email?: string;
+      retryAfter?: number; // kilitliyse beklenecek saniye
+      at?: number; // her kilit yanıtında farklı: arayüzde geri sayımı sıfırlamak için
+    }
+  | undefined;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_PASSWORD_BYTES = 72; // bcrypt bundan fazlasını sessizce keser
+
+const tooLong = (password: string) => Buffer.byteLength(password, "utf8") > MAX_PASSWORD_BYTES;
+
+function locked(seconds: number, extra: { email?: string } = {}): AuthState {
+  return {
+    ...extra,
+    error: `Çok fazla hatalı deneme. ${seconds} saniye sonra tekrar dene.`,
+    retryAfter: seconds,
+    at: Date.now(),
+  };
+}
+
+// Kullanıcı bulunamasa da bcrypt karşılaştırması yapılır: yanıt süresi hesabın var olup olmadığını ele vermesin
+let dummyHash: string | undefined;
+const getDummyHash = () => (dummyHash ??= bcrypt.hashSync("zamanlama-icin-sahte-sifre", 10));
 
 export async function register(_prev: AuthState, formData: FormData): Promise<AuthState> {
   const name = String(formData.get("name") ?? "").trim();
@@ -17,8 +44,9 @@ export async function register(_prev: AuthState, formData: FormData): Promise<Au
   const keep = { name, email };
 
   if (name.length < 2) return { ...keep, error: "Ad soyad en az 2 karakter olmalı." };
-  if (!EMAIL_RE.test(email)) return { ...keep, error: "Geçerli bir e-posta adresi girin." };
+  if (!EMAIL_RE.test(email) || email.length > 254) return { ...keep, error: "Geçerli bir e-posta adresi girin." };
   if (password.length < 8) return { ...keep, error: "Şifre en az 8 karakter olmalı." };
+  if (tooLong(password)) return { ...keep, error: `Şifre en fazla ${MAX_PASSWORD_BYTES} karakter olabilir.` };
   if (password !== confirm) return { ...keep, error: "Şifreler birbiriyle eşleşmiyor." };
 
   const exists = await prisma.user.findUnique({ where: { email } });
@@ -35,24 +63,74 @@ export async function register(_prev: AuthState, formData: FormData): Promise<Au
     return { ...keep, error: "Kayıt oluşturulamadı. Lütfen tekrar deneyin." };
   }
 
-  await createSession({ userId: user.id, role: user.role });
+  await createSession({ userId: user.id, role: user.role, v: user.tokenVersion });
   redirect("/books");
 }
 
 export async function login(_prev: AuthState, formData: FormData): Promise<AuthState> {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = String(formData.get("password") ?? "");
+  // Anahtar uzunluğu sınırlı: saldırgan sınırsız büyüklükte anahtar yazamasın
+  const key = `login:${email.slice(0, 254)}`;
+
+  // Kilitliyse şifreye hiç bakılmaz (doğru şifre bile reddedilir)
+  const wait = await checkLock(key);
+  if (wait > 0) return locked(wait, { email });
 
   const user = await prisma.user.findUnique({ where: { email } });
-  const ok = user ? await bcrypt.compare(password, user.passwordHash) : false;
-  // Hangisinin yanlış olduğunu belli etmeyen tek bir mesaj
-  if (!user || !ok) return { email, error: "E-posta veya şifre hatalı." };
+  const ok = await bcrypt.compare(password, user?.passwordHash ?? getDummyHash());
 
-  await createSession({ userId: user.id, role: user.role });
+  if (!user || !ok) {
+    const lockSeconds = await recordFailure(key);
+    if (lockSeconds > 0) return locked(lockSeconds, { email });
+    // Hangisinin yanlış olduğunu belli etmeyen tek bir mesaj
+    return { email, error: "E-posta veya şifre hatalı." };
+  }
+
+  await clearFailures(key);
+  await createSession({ userId: user.id, role: user.role, v: user.tokenVersion });
   redirect(user.role === "ADMIN" ? "/admin" : "/books");
 }
 
 export async function logout() {
   await deleteSession();
   redirect("/login");
+}
+
+export async function changePassword(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  const user = await requireUser(); // oturum yoksa /login'e yönlenir
+  const key = `password:${user.id}`;
+
+  const wait = await checkLock(key);
+  if (wait > 0) return locked(wait);
+
+  const current = String(formData.get("current") ?? "");
+  const next = String(formData.get("next") ?? "");
+  const confirm = String(formData.get("confirm") ?? "");
+
+  // Biçim hataları deneme sayılmaz, yalnızca yanlış mevcut şifre sayılır
+  if (next.length < 8) return { error: "Yeni şifre en az 8 karakter olmalı." };
+  if (tooLong(next)) return { error: `Yeni şifre en fazla ${MAX_PASSWORD_BYTES} karakter olabilir.` };
+  if (next !== confirm) return { error: "Yeni şifreler birbiriyle eşleşmiyor." };
+  if (next === current) return { error: "Yeni şifre mevcut şifreyle aynı olamaz." };
+
+  const row = await prisma.user.findUnique({ where: { id: user.id }, select: { passwordHash: true } });
+  const ok = row ? await bcrypt.compare(current, row.passwordHash) : false;
+  if (!ok) {
+    const lockSeconds = await recordFailure(key);
+    if (lockSeconds > 0) return locked(lockSeconds);
+    return { error: "Mevcut şifre hatalı." };
+  }
+
+  // tokenVersion artınca bu üyenin diğer tüm oturumları geçersiz olur
+  const updated = await prisma.user.update({
+    where: { id: user.id },
+    data: { passwordHash: await bcrypt.hash(next, 10), tokenVersion: { increment: 1 } },
+    select: { id: true, role: true, tokenVersion: true },
+  });
+  await clearFailures(key);
+  // Bu cihazın oturumu yeni sürümle yenilenir, kullanıcı çıkış yapmak zorunda kalmaz
+  await createSession({ userId: updated.id, role: updated.role, v: updated.tokenVersion });
+
+  return { success: "Şifren değiştirildi. Diğer cihazlardaki oturumların kapatıldı." };
 }
