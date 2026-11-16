@@ -2,8 +2,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { availability } from "@/lib/availability";
-import { formatDate } from "@/lib/format";
-import BookCover from "@/components/BookCover";
+import BookCard from "@/components/BookCard";
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
@@ -85,43 +84,9 @@ export default async function BooksPage(props: PageProps<"/books">) {
         </p>
       ) : (
         <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
-          {books.map((book) => {
-            const { total, available, nextAvailable } = availability(book.copies);
-            return (
-              <li key={book.id}>
-                <Link href={`/books/${book.id}`} className="group block">
-                  <BookCover
-                    title={book.title}
-                    coverUrl={book.coverUrl}
-                    categoryId={book.categoryId}
-                    categoryName={book.category.name}
-                    className="transition group-hover:-translate-y-0.5 group-hover:shadow-md"
-                  />
-                  <h2 className="mt-3 line-clamp-2 font-medium leading-snug group-hover:text-emerald-800">
-                    {book.title}
-                  </h2>
-                  <p className="mt-0.5 text-sm text-stone-600">{book.author}</p>
-                  <p className="text-xs text-stone-500">{book.category.name}</p>
-                </Link>
-                <div className="mt-2 text-xs">
-                  {total === 0 ? (
-                    <span className="text-stone-500">Dolaşımda nüsha yok</span>
-                  ) : available > 0 ? (
-                    <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-emerald-800">
-                      Müsait: {available} / {total}
-                    </span>
-                  ) : (
-                    <>
-                      <span className="rounded-full bg-amber-50 px-2 py-0.5 text-amber-800">Müsait: 0 / {total}</span>
-                      {nextAvailable && (
-                        <p className="mt-1 text-stone-500">Tahmini: {formatDate(nextAvailable)}</p>
-                      )}
-                    </>
-                  )}
-                </div>
-              </li>
-            );
-          })}
+          {books.map((book) => (
+            <BookCard key={book.id} book={book} {...availability(book.copies)} />
+          ))}
         </ul>
       )}
     </div>
