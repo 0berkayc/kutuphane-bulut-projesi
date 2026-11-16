@@ -2,29 +2,13 @@ import "dotenv/config";
 import bcrypt from "bcryptjs";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../generated/prisma/client";
+import { BOOKS } from "./seed-data";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
 
 const DAY = 24 * 60 * 60 * 1000;
 
-// Kitap listesi: [başlık, yazar, tür, kopya sayısı]
-const BOOKS: [string, string, string, number][] = [
-  ["Suç ve Ceza", "Fyodor Dostoyevski", "Klasik", 3],
-  ["Sefiller", "Victor Hugo", "Klasik", 2],
-  ["Tutunamayanlar", "Oğuz Atay", "Klasik", 2],
-  ["1984", "George Orwell", "Bilim Kurgu", 3],
-  ["Dune", "Frank Herbert", "Bilim Kurgu", 2],
-  ["Vakıf", "Isaac Asimov", "Bilim Kurgu", 1],
-  ["Nutuk", "Mustafa Kemal Atatürk", "Tarih", 2],
-  ["Sapiens", "Yuval Noah Harari", "Tarih", 2],
-  ["Devlet", "Platon", "Felsefe", 1],
-  ["Zerdüşt Böyle Buyurdu", "Friedrich Nietzsche", "Felsefe", 2],
-  ["Zamanın Kısa Tarihi", "Stephen Hawking", "Bilim", 2],
-  ["Kozmos", "Carl Sagan", "Bilim", 1],
-  ["Küçük Prens", "Antoine de Saint-Exupéry", "Çocuk", 3],
-  ["Pinokyo", "Carlo Collodi", "Çocuk", 1],
-];
 
 async function main() {
   const adminEmail = process.env.ADMIN_EMAIL;
@@ -54,10 +38,13 @@ async function main() {
   }
 
   // 3) Kitaplar ve kopyalar (kopya kodu: KTP-0001, KTP-0002, ...)
-  let copyNo = (await prisma.copy.count()) + 1;
+  const lastCopy = await prisma.copy.findFirst({ orderBy: { code: "desc" }, select: { code: true } });
+  let copyNo = lastCopy ? parseInt(lastCopy.code.slice(4), 10) + 1 : 1;
+  let addedBooks = 0;
   for (const [title, author, category, copyCount] of BOOKS) {
     const exists = await prisma.book.findFirst({ where: { title, author } });
     if (exists) continue;
+    addedBooks++;
     const book = await prisma.book.create({
       data: { title, author, categoryId: categories.get(category)! },
     });
@@ -67,6 +54,8 @@ async function main() {
       });
     }
   }
+
+  console.log(`${addedBooks} yeni kitap eklendi (katalogda toplam ${BOOKS.length} kitap tanımlı).`);
 
   // 4) Deneme üyeleri (sadece geliştirme içindir, bulutta kullanılmayacak)
   const demoHash = await bcrypt.hash("uye12345", 10);

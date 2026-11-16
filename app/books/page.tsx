@@ -3,6 +3,9 @@ import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { availability } from "@/lib/availability";
 import BookCard from "@/components/BookCard";
+import Pagination from "@/components/Pagination";
+
+const PAGE_SIZE = 20;
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
@@ -16,35 +19,59 @@ export default async function BooksPage(props: PageProps<"/books">) {
   const q = (first(sp.q) ?? "").trim();
   const categoryParam = Number(first(sp.category));
   const categoryId = Number.isInteger(categoryParam) && categoryParam > 0 ? categoryParam : undefined;
+  const pageParam = Number(first(sp.page));
+  const requestedPage = Number.isInteger(pageParam) && pageParam >= 1 ? pageParam : 1;
 
-  const [categories, books] = await Promise.all([
+  const where = {
+    AND: [
+      q
+        ? {
+            OR: [
+              { title: { contains: q, mode: "insensitive" as const } },
+              { author: { contains: q, mode: "insensitive" as const } },
+            ],
+          }
+        : {},
+      categoryId ? { categoryId } : {},
+    ],
+  };
+
+  // Önce toplam sayıyı al: sayfa sayısı ve geçerli sayfa buna göre belirlenir
+  const [categories, total] = await Promise.all([
     prisma.category.findMany({ orderBy: { name: "asc" } }),
-    prisma.book.findMany({
-      where: {
-        AND: [
-          q
-            ? {
-                OR: [
-                  { title: { contains: q, mode: "insensitive" } },
-                  { author: { contains: q, mode: "insensitive" } },
-                ],
-              }
-            : {},
-          categoryId ? { categoryId } : {},
-        ],
-      },
-      include: {
-        category: true,
-        copies: {
-          where: { isActive: true },
-          select: { loans: { where: { returnedAt: null, cancelledAt: null }, select: { dueDate: true } } },
-        },
-      },
-      orderBy: { title: "asc" },
-    }),
+    prisma.book.count({ where }),
   ]);
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const page = Math.min(requestedPage, totalPages); // /books?page=999 gibi adreslerde son sayfaya düşer
+
+  // Veritabanından yalnızca bu sayfanın kitapları çekilir (skip/take).
+  // Sıralamaya id eklendi: aynı başlıklı kitaplarda sayfalar arası sıra kaymasın.
+  const books = await prisma.book.findMany({
+    where,
+    include: {
+      category: true,
+      copies: {
+        where: { isActive: true },
+        select: { loans: { where: { returnedAt: null, cancelledAt: null }, select: { dueDate: true } } },
+      },
+    },
+    orderBy: [{ title: "asc" }, { id: "asc" }],
+    skip: (page - 1) * PAGE_SIZE,
+    take: PAGE_SIZE,
+  });
+
+  const hrefFor = (p: number) => {
+    const params = new URLSearchParams();
+    if (q) params.set("q", q);
+    if (categoryId) params.set("category", String(categoryId));
+    if (p > 1) params.set("page", String(p));
+    const qs = params.toString();
+    return qs ? `/books?${qs}` : "/books";
+  };
 
   const filtered = q !== "" || categoryId !== undefined;
+  const from = total === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
+  const to = Math.min(page * PAGE_SIZE, total);
 
   return (
     <div>
@@ -76,7 +103,11 @@ export default async function BooksPage(props: PageProps<"/books">) {
         )}
       </form>
 
-      <p className="mt-4 text-sm text-stone-500">{books.length} kitap bulundu</p>
+      <p className="mt-4 text-sm text-stone-500">
+        {total === 0
+          ? "0 kitap bulundu"
+          : `${total} kitaptan ${from}–${to} arası gösteriliyor · Sayfa ${page} / ${totalPages}`}
+      </p>
 
       {books.length === 0 ? (
         <p className="mt-6 rounded-md border border-dashed border-stone-300 p-8 text-center text-stone-500">
@@ -89,6 +120,8 @@ export default async function BooksPage(props: PageProps<"/books">) {
           ))}
         </ul>
       )}
+
+      <Pagination page={page} totalPages={totalPages} hrefFor={hrefFor} />
     </div>
   );
 }
