@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
-import { formatDate, formatTL } from "@/lib/format";
-import { daysLate, daysLeft, fineFor } from "@/lib/rules";
-import { cancelLoan, markFinePaid, returnLoan } from "@/app/actions/admin";
-import ActionButton from "@/components/ActionButton";
+import { formatTL } from "@/lib/format";
+import { daysLate } from "@/lib/rules";
+import AdminFineRow from "@/components/AdminFineRow";
+import AdminLoanRow from "@/components/AdminLoanRow";
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
@@ -81,7 +81,7 @@ export default async function AdminUsersPage(props: PageProps<"/admin/users">) {
                     <p className="font-medium">{user.name}</p>
                     <p className="text-sm text-stone-500">{user.email}</p>
                   </div>
-                  <div className="flex flex-wrap gap-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="rounded-full bg-stone-100 px-2.5 py-1 text-stone-700">
                       {user.loans.length} kitap elinde
                     </span>
@@ -93,6 +93,12 @@ export default async function AdminUsersPage(props: PageProps<"/admin/users">) {
                         Ödenmemiş ceza: {formatTL(unpaid)}
                       </span>
                     )}
+                    <Link
+                      href={`/admin/users/${user.id}`}
+                      className="rounded-md border border-stone-300 px-3 py-1 text-sm hover:bg-stone-100"
+                    >
+                      Geçmişi gör →
+                    </Link>
                   </div>
                 </div>
 
@@ -100,47 +106,9 @@ export default async function AdminUsersPage(props: PageProps<"/admin/users">) {
                   <p className="px-4 py-3 text-sm text-stone-500">Elinde kitap yok.</p>
                 ) : (
                   <ul className="divide-y divide-stone-100">
-                    {user.loans.map((loan) => {
-                      const late = daysLate(loan.dueDate);
-                      const left = daysLeft(loan.dueDate);
-                      return (
-                        <li key={loan.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm">
-                          <div>
-                            <p className="font-medium">{loan.copy.book.title}</p>
-                            <p className="text-stone-600">
-                              <span className="font-mono">{loan.copy.code}</span> · son iade {formatDate(loan.dueDate)}
-                            </p>
-                          </div>
-                          <div className="flex items-center gap-3">
-                            {late > 0 ? (
-                              <span className="text-red-700">
-                                {late} gün gecikti · {formatTL(fineFor(late))}
-                              </span>
-                            ) : (
-                              <span className={left <= 7 ? "text-amber-800" : "text-emerald-800"}>
-                                {left === 0 ? "Son gün bugün" : `${left} gün kaldı`}
-                              </span>
-                            )}
-                            <ActionButton
-                              action={returnLoan.bind(null, loan.id)}
-                              label="İade al"
-                              variant="primary"
-                              confirmText={
-                                late > 0
-                                  ? `"${loan.copy.book.title}" iade alınsın mı?\n${late} gün gecikme nedeniyle ${formatTL(fineFor(late))} ceza oluşturulacak.`
-                                  : `"${loan.copy.book.title}" iade alınsın mı?`
-                              }
-                            />
-                            <ActionButton
-                              action={cancelLoan.bind(null, loan.id)}
-                              label="Kaydı iptal et"
-                              variant="subtle"
-                              confirmText={`"${loan.copy.book.title}" ödünç kaydı iptal edilsin mi?\nÜye kitabı almadıysa kullan. Ceza oluşmaz, nüsha tekrar müsait olur.`}
-                            />
-                          </div>
-                        </li>
-                      );
-                    })}
+                    {user.loans.map((loan) => (
+                      <AdminLoanRow key={loan.id} loan={loan} />
+                    ))}
                   </ul>
                 )}
 
@@ -149,16 +117,7 @@ export default async function AdminUsersPage(props: PageProps<"/admin/users">) {
                     <p className="text-sm font-medium text-red-800">Ödenmemiş cezalar</p>
                     <ul className="mt-2 space-y-2">
                       {user.fines.map((fine) => (
-                        <li key={fine.id} className="flex flex-wrap items-center justify-between gap-3 text-sm">
-                          <span>
-                            {fine.loan.copy.book.title} · {fine.daysLate} gün · {formatTL(fine.amount)}
-                          </span>
-                          <ActionButton
-                            action={markFinePaid.bind(null, fine.id)}
-                            label="Ödendi olarak işaretle"
-                            confirmText={`${formatTL(fine.amount)} ceza elden ödendi olarak işaretlensin mi?`}
-                          />
-                        </li>
+                        <AdminFineRow key={fine.id} fine={fine} />
                       ))}
                     </ul>
                   </div>
