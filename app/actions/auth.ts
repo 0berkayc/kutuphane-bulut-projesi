@@ -93,6 +93,13 @@ export async function login(_prev: AuthState, formData: FormData): Promise<AuthS
   }
 
   await clearFailures(key);
+
+  // Mesaj yalnızca doğru şifreden sonra: yanlış şifreyle deneyen biri hesabın durumunu öğrenemesin
+  if (user.suspendedAt) {
+    const reason = user.suspendReason ? ` Gerekçe: ${user.suspendReason}` : "";
+    return { email, error: `Hesabın askıya alındı. Ayrıntı için kütüphaneye başvur.${reason}` };
+  }
+
   await createSession({ userId: user.id, role: user.role, v: user.tokenVersion });
   redirect(user.role === "ADMIN" ? "/admin" : "/books");
 }

@@ -85,6 +85,9 @@ export default async function AdminUsersPage(props: PageProps<"/admin/users">) {
                     <span className="rounded-full bg-sand-100 px-2.5 py-1 text-sand-700">
                       {user.loans.length} kitap elinde
                     </span>
+                    {user.suspendedAt && (
+                      <span className="rounded-full bg-red-50 px-2.5 py-1 font-medium text-red-700">Askıda</span>
+                    )}
                     {hasOverdue && (
                       <span className="rounded-full bg-red-50 px-2.5 py-1 text-red-700">Gecikmiş kitabı var</span>
                     )}

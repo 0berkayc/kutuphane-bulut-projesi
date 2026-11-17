@@ -29,6 +29,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false, // "X-Powered-By: Next.js" bilgisini gizle
+  devIndicators: false, // geliştirme modunda sol alttaki Next.js simgesini gizle (production'da zaten yok)
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

@@ -117,3 +117,41 @@ export async function rejectExtension(requestId: number): Promise<ActionResult> 
   if (updated.count === 0) return { error: "Bu talep zaten karara bağlanmış ya da bulunamadı." };
   revalidatePath("/admin", "layout");
 }
+
+export type SuspendState = { error?: string; success?: string } | undefined;
+const MAX_REASON = 200;
+
+/** Üyeyi askıya alır: giriş yapamaz, açık oturumları kapanır. Kayıtları (ödünç, ceza) silinmez. */
+export async function suspendUser(userId: number, formData: FormData): Promise<SuspendState> {
+  await requireAdmin();
+  if (invalid(userId)) return { error: "Geçersiz üye." };
+
+  const reason = String(formData.get("reason") ?? "").trim();
+  if (reason.length > MAX_REASON) return { error: `Gerekçe en fazla ${MAX_REASON} karakter olabilir.` };
+
+  // Yalnızca üye rolü askıya alınabilir: admin kendini ya da başka bir admini kilitleyemez
+  const updated = await prisma.user.updateMany({
+    where: { id: userId, role: "USER", suspendedAt: null },
+    data: {
+      suspendedAt: now(),
+      suspendReason: reason || null,
+      tokenVersion: { increment: 1 }, // askı kaldırılsa bile eski oturum çerezleri canlanmaz
+    },
+  });
+  if (updated.count === 0) return { error: "Üye bulunamadı ya da zaten askıda." };
+
+  revalidatePath("/admin", "layout");
+  return { success: "Hesap askıya alındı. Üyenin açık oturumları kapatıldı." };
+}
+
+export async function unsuspendUser(userId: number): Promise<ActionResult> {
+  await requireAdmin();
+  if (invalid(userId)) return { error: "Geçersiz üye." };
+
+  const updated = await prisma.user.updateMany({
+    where: { id: userId, role: "USER", suspendedAt: { not: null } },
+    data: { suspendedAt: null, suspendReason: null },
+  });
+  if (updated.count === 0) return { error: "Üye bulunamadı ya da askıda değil." };
+  revalidatePath("/admin", "layout");
+}

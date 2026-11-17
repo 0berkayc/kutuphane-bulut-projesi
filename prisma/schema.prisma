@@ -29,6 +29,8 @@ model User {
   passwordHash String
   role         Role     @default(USER)
   tokenVersion Int      @default(0) // şifre değişince artar; eski oturum çerezleri geçersiz olur
+  suspendedAt   DateTime? // doluysa hesap askıda: giriş yapamaz, açık oturumları geçersiz olur
+  suspendReason String?   // admin'in yazdığı isteğe bağlı gerekçe (girişte üyeye gösterilir)
   createdAt    DateTime @default(now())
 
   loans Loan[]

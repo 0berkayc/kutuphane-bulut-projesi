@@ -7,6 +7,9 @@ import { daysLate } from "@/lib/rules";
 import AdminFineRow from "@/components/AdminFineRow";
 import AdminLoanRow from "@/components/AdminLoanRow";
 import Pagination from "@/components/Pagination";
+import ActionButton from "@/components/ActionButton";
+import SuspendForm from "@/components/SuspendForm";
+import { suspendUser, unsuspendUser } from "@/app/actions/admin";
 
 const PAGE_SIZE = 20;
 
@@ -47,7 +50,7 @@ export default async function AdminUserDetailPage(props: PageProps<"/admin/users
 
   const user = await prisma.user.findUnique({
     where: { id: userId },
-    select: { id: true, name: true, email: true, role: true, createdAt: true },
+    select: { id: true, name: true, email: true, role: true, createdAt: true, suspendedAt: true, suspendReason: true },
   });
   if (!user || user.role !== "USER") notFound();
 
@@ -101,6 +104,9 @@ export default async function AdminUserDetailPage(props: PageProps<"/admin/users
         <p className="text-sm text-sand-600">
           {user.email} · Üyelik: {formatDate(user.createdAt)}
         </p>
+        {user.suspendedAt && (
+          <span className="mt-2 inline-block rounded-full bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700">Askıda</span>
+        )}
       </div>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -197,6 +203,33 @@ export default async function AdminUserDetailPage(props: PageProps<"/admin/users
               hrefFor={(p) => (p > 1 ? `/admin/users/${user.id}?page=${p}` : `/admin/users/${user.id}`)}
             />
           </>
+        )}
+      </section>
+
+      <section className="rounded-xl border border-sand-200 bg-paper p-5">
+        <h2 className="text-lg font-semibold">Hesap durumu</h2>
+        {user.suspendedAt ? (
+          <div className="mt-3 space-y-3">
+            <p className="text-sm text-red-700">
+              {formatDate(user.suspendedAt)} tarihinden beri askıda.
+              {user.suspendReason && <> Gerekçe: {user.suspendReason}</>}
+            </p>
+            <p className="text-sm text-sand-600">
+              Askıdaki üye giriş yapamaz. Elindeki kitapları iade almaya ve cezalarını işaretlemeye devam edebilirsin.
+            </p>
+            <ActionButton
+              action={unsuspendUser.bind(null, user.id)}
+              label="Askıyı kaldır"
+              confirmText={`${user.name} adlı üyenin askısı kaldırılsın mı? Üye yeniden giriş yapabilecek.`}
+            />
+          </div>
+        ) : (
+          <div className="mt-3 max-w-md">
+            <p className="mb-4 text-sm text-sand-600">
+              Hesap aktif. Askıya alınan üye giriş yapamaz, açık oturumları kapanır. Ödünç ve ceza kayıtları silinmez.
+            </p>
+            <SuspendForm action={suspendUser.bind(null, user.id)} name={user.name} />
+          </div>
         )}
       </section>
     </div>

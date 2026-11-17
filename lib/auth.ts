@@ -10,10 +10,12 @@ export const getCurrentUser = cache(async () => {
   if (!session) return null;
   const user = await prisma.user.findUnique({
     where: { id: session.userId },
-    select: { id: true, name: true, email: true, role: true, tokenVersion: true },
+    select: { id: true, name: true, email: true, role: true, tokenVersion: true, suspendedAt: true },
   });
   // Şifre değiştirilmişse eski oturumlar (farklı sürüm) geçersizdir
   if (!user || user.tokenVersion !== session.v) return null;
+  // Askıya alınmış hesabın açık oturumları anında geçersizdir
+  if (user.suspendedAt) return null;
   return user;
 });
 
