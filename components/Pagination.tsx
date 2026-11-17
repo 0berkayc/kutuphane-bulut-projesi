@@ -20,10 +20,10 @@ function pageItems(current: number, total: number): (number | "gap")[] {
   return items;
 }
 
-const base = "min-w-9 rounded-md border px-3 py-1.5 text-center text-sm";
-const idle = `${base} border-stone-300 bg-white hover:bg-stone-100`;
-const current = `${base} border-emerald-800 bg-emerald-800 font-medium text-white`;
-const disabled = `${base} cursor-not-allowed border-stone-200 text-stone-400`;
+const base = "min-w-9 rounded-lg border px-3 py-1.5 text-center text-sm";
+const idle = `${base} border-sand-300 bg-paper hover:bg-sand-100`;
+const current = `${base} border-coffee-800 bg-coffee-800 font-medium text-coffee-50`;
+const disabled = `${base} cursor-not-allowed border-sand-200 text-sand-400`;
 
 export default function Pagination({ page, totalPages, hrefFor }: Props) {
   if (totalPages <= 1) return null;
@@ -40,7 +40,7 @@ export default function Pagination({ page, totalPages, hrefFor }: Props) {
 
       {pageItems(page, totalPages).map((item, i) =>
         item === "gap" ? (
-          <span key={`gap-${i}`} className="px-1 text-stone-400">
+          <span key={`gap-${i}`} className="px-1 text-sand-400">
             …
           </span>
         ) : item === page ? (

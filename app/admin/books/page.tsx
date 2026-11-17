@@ -37,12 +37,12 @@ export default async function AdminBooksPage(props: PageProps<"/admin/books">) {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-lg border border-stone-200 bg-white p-4">
+      <section className="rounded-xl border border-sand-200 bg-paper p-4">
         <h2 className="font-medium">Türler</h2>
         <ul className="mt-3 flex flex-wrap gap-2 text-sm">
           {categories.map((c) => (
-            <li key={c.id} className="rounded-full bg-stone-100 px-3 py-1 text-stone-700">
-              {c.name} <span className="text-stone-500">({c._count.books})</span>
+            <li key={c.id} className="rounded-full bg-sand-100 px-3 py-1 text-sand-700">
+              {c.name} <span className="text-sand-500">({c._count.books})</span>
             </li>
           ))}
         </ul>
@@ -53,15 +53,15 @@ export default async function AdminBooksPage(props: PageProps<"/admin/books">) {
 
       <section>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-stone-500">{total} kitap · Sayfa {page} / {totalPages}</p>
-          <Link href="/admin/books/new" className="rounded-md bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900">
+          <p className="text-sm text-sand-500">{total} kitap · Sayfa {page} / {totalPages}</p>
+          <Link href="/admin/books/new" className="rounded-full bg-coffee-800 px-4 py-2 text-sm font-medium text-coffee-50 hover:bg-coffee-900">
             Kitap ekle
           </Link>
         </div>
 
-        <div className="mt-4 overflow-x-auto rounded-lg border border-stone-200 bg-white">
+        <div className="mt-4 overflow-x-auto rounded-xl border border-sand-200 bg-paper">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-stone-200 bg-stone-50 text-stone-600">
+            <thead className="border-b border-sand-200 bg-sand-50 text-sand-600">
               <tr>
                 <th className="px-4 py-2 font-medium">Kitap</th>
                 <th className="px-4 py-2 font-medium">Tür</th>
@@ -70,14 +70,14 @@ export default async function AdminBooksPage(props: PageProps<"/admin/books">) {
                 <th className="px-4 py-2" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-sand-100">
               {books.map((book) => {
                 const { total, available } = availability(book.copies);
                 return (
                   <tr key={book.id}>
                     <td className="px-4 py-2">
                       <p className="font-medium">{book.title}</p>
-                      <p className="text-xs text-stone-500">{book.author}</p>
+                      <p className="text-xs text-sand-500">{book.author}</p>
                     </td>
                     <td className="px-4 py-2">{book.category.name}</td>
                     <td className="px-4 py-2">{total}</td>
@@ -85,7 +85,7 @@ export default async function AdminBooksPage(props: PageProps<"/admin/books">) {
                     <td className="px-4 py-2 text-right">
                       <Link
                         href={`/admin/books/${book.id}/edit`}
-                        className="rounded-md border border-stone-300 px-3 py-1 text-xs hover:bg-stone-100"
+                        className="rounded-full border border-sand-300 px-3 py-1 text-xs hover:bg-sand-100"
                       >
                         Düzenle
                       </Link>

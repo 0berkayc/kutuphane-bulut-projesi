@@ -13,8 +13,8 @@ const include = {
 const statusLabel = { PENDING: "Bekliyor", APPROVED: "Onaylandı", REJECTED: "Reddedildi" } as const;
 const statusColor = {
   PENDING: "text-amber-800",
-  APPROVED: "text-emerald-800",
-  REJECTED: "text-stone-500",
+  APPROVED: "text-sage-800",
+  REJECTED: "text-sand-500",
 } as const;
 
 export default async function AdminRequestsPage() {
@@ -35,23 +35,23 @@ export default async function AdminRequestsPage() {
       <section>
         <h2 className="text-lg font-semibold">Bekleyen talepler</h2>
         {pending.length === 0 ? (
-          <p className="mt-3 rounded-md border border-dashed border-stone-300 p-8 text-center text-stone-500">
+          <p className="mt-3 rounded-lg border border-dashed border-sand-300 p-8 text-center text-sand-500">
             Bekleyen uzatma talebi yok.
           </p>
         ) : (
-          <ul className="mt-3 divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white">
+          <ul className="mt-3 divide-y divide-sand-200 rounded-xl border border-sand-200 bg-paper">
             {pending.map((req) => {
               const newDue = new Date(req.loan.dueDate.getTime() + EXTENSION_DAYS * DAY_MS);
               return (
                 <li key={req.id} className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm">
                   <div>
                     <p className="font-medium">{req.loan.copy.book.title}</p>
-                    <p className="text-stone-600">
+                    <p className="text-sand-600">
                       {req.loan.user.name} · <span className="font-mono">{req.loan.copy.code}</span>
                     </p>
-                    <p className="mt-1 text-stone-500">
+                    <p className="mt-1 text-sand-500">
                       Talep: {formatShortDate(req.requestedAt)} · Son iade {formatDate(req.loan.dueDate)} →{" "}
-                      <span className="text-stone-800">{formatDate(newDue)}</span> ({EXTENSION_DAYS} gün)
+                      <span className="text-sand-800">{formatDate(newDue)}</span> ({EXTENSION_DAYS} gün)
                     </p>
                   </div>
                   <div className="flex gap-2">
@@ -77,9 +77,9 @@ export default async function AdminRequestsPage() {
       <section>
         <h2 className="text-lg font-semibold">Son kararlar</h2>
         {decided.length === 0 ? (
-          <p className="mt-3 text-sm text-stone-500">Henüz karara bağlanmış talep yok.</p>
+          <p className="mt-3 text-sm text-sand-500">Henüz karara bağlanmış talep yok.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white text-sm">
+          <ul className="mt-3 divide-y divide-sand-200 rounded-xl border border-sand-200 bg-paper text-sm">
             {decided.map((req) => (
               <li key={req.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
                 <span>

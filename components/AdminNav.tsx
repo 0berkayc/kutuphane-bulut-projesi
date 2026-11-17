@@ -14,7 +14,7 @@ export default function AdminNav({ pendingRequests }: { pendingRequests: number 
   const pathname = usePathname();
 
   return (
-    <nav className="flex gap-1 overflow-x-auto border-b border-stone-200">
+    <nav className="flex gap-1 overflow-x-auto border-b border-sand-200">
       {tabs.map((tab) => {
         const active = tab.exact ? pathname === tab.href : pathname.startsWith(tab.href);
         return (
@@ -23,8 +23,8 @@ export default function AdminNav({ pendingRequests }: { pendingRequests: number 
             href={tab.href}
             className={`-mb-px whitespace-nowrap border-b-2 px-4 py-2 text-sm ${
               active
-                ? "border-emerald-800 font-medium text-emerald-900"
-                : "border-transparent text-stone-600 hover:text-emerald-800"
+                ? "border-coffee-800 font-medium text-coffee-900"
+                : "border-transparent text-sand-600 hover:text-coffee-800"
             }`}
           >
             {tab.label}

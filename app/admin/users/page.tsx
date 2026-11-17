@@ -9,7 +9,7 @@ import AdminLoanRow from "@/components/AdminLoanRow";
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 const field =
-  "rounded-md border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700";
+  "rounded-lg border border-sand-300 bg-paper px-3 py-2 text-sm outline-none focus:border-coffee-700 focus:ring-1 focus:ring-coffee-700";
 
 export default async function AdminUsersPage(props: PageProps<"/admin/users">) {
   await requireAdmin();
@@ -53,20 +53,20 @@ export default async function AdminUsersPage(props: PageProps<"/admin/users">) {
           placeholder="Üye adı veya e-posta ara"
           className={`${field} w-full sm:w-72`}
         />
-        <button type="submit" className="rounded-md bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900">
+        <button type="submit" className="rounded-full bg-coffee-800 px-4 py-2 text-sm font-medium text-coffee-50 hover:bg-coffee-900">
           Ara
         </button>
         {q && (
-          <Link href="/admin/users" className="text-sm text-stone-600 underline">
+          <Link href="/admin/users" className="text-sm text-sand-600 underline">
             Temizle
           </Link>
         )}
       </form>
 
-      <p className="mt-4 text-sm text-stone-500">{users.length} üye</p>
+      <p className="mt-4 text-sm text-sand-500">{users.length} üye</p>
 
       {users.length === 0 ? (
-        <p className="mt-6 rounded-md border border-dashed border-stone-300 p-8 text-center text-stone-500">
+        <p className="mt-6 rounded-lg border border-dashed border-sand-300 p-8 text-center text-sand-500">
           Eşleşen üye yok.
         </p>
       ) : (
@@ -75,14 +75,14 @@ export default async function AdminUsersPage(props: PageProps<"/admin/users">) {
             const unpaid = user.fines.reduce((sum, f) => sum + f.amount, 0);
             const hasOverdue = user.loans.some((l) => daysLate(l.dueDate) > 0);
             return (
-              <li key={user.id} className="rounded-lg border border-stone-200 bg-white">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 px-4 py-3">
+              <li key={user.id} className="rounded-xl border border-sand-200 bg-paper">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand-100 px-4 py-3">
                   <div>
                     <p className="font-medium">{user.name}</p>
-                    <p className="text-sm text-stone-500">{user.email}</p>
+                    <p className="text-sm text-sand-500">{user.email}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded-full bg-stone-100 px-2.5 py-1 text-stone-700">
+                    <span className="rounded-full bg-sand-100 px-2.5 py-1 text-sand-700">
                       {user.loans.length} kitap elinde
                     </span>
                     {hasOverdue && (
@@ -95,17 +95,17 @@ export default async function AdminUsersPage(props: PageProps<"/admin/users">) {
                     )}
                     <Link
                       href={`/admin/users/${user.id}`}
-                      className="rounded-md border border-stone-300 px-3 py-1 text-sm hover:bg-stone-100"
+                      className="rounded-full border border-sand-300 px-3 py-1 text-sm hover:bg-sand-100"
                     >
-                      Geçmişi gör →
+                      Geçmişi gör
                     </Link>
                   </div>
                 </div>
 
                 {user.loans.length === 0 ? (
-                  <p className="px-4 py-3 text-sm text-stone-500">Elinde kitap yok.</p>
+                  <p className="px-4 py-3 text-sm text-sand-500">Elinde kitap yok.</p>
                 ) : (
-                  <ul className="divide-y divide-stone-100">
+                  <ul className="divide-y divide-sand-100">
                     {user.loans.map((loan) => (
                       <AdminLoanRow key={loan.id} loan={loan} />
                     ))}

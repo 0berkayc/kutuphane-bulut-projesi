@@ -10,7 +10,7 @@ export default async function NewBookPage() {
 
   return (
     <div className="max-w-xl">
-      <Link href="/admin/books" className="text-sm text-stone-600 hover:text-emerald-800">
+      <Link href="/admin/books" className="text-sm text-sand-600 hover:text-coffee-800">
         ← Kitaplar
       </Link>
       <h2 className="mt-3 text-lg font-semibold">Yeni kitap ekle</h2>

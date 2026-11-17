@@ -30,18 +30,18 @@ export default function CategoryForm({ action }: { action: (formData: FormData) 
           minLength={2}
           maxLength={40}
           placeholder="Yeni tür adı"
-          className="w-48 rounded-md border border-stone-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700"
+          className="w-48 rounded-lg border border-sand-300 bg-paper px-3 py-1.5 text-sm outline-none focus:border-coffee-700 focus:ring-1 focus:ring-coffee-700"
         />
         <button
           type="submit"
           disabled={pending}
-          className="rounded-md border border-stone-300 px-3 py-1.5 text-sm hover:bg-stone-100 disabled:opacity-60"
+          className="rounded-full border border-sand-300 px-3 py-1.5 text-sm hover:bg-sand-100 disabled:opacity-60"
         >
           {pending ? "Ekleniyor..." : "Tür ekle"}
         </button>
       </div>
       {state?.error && <p role="alert" className="mt-2 text-sm text-red-700">{state.error}</p>}
-      {state?.success && <p role="status" className="mt-2 text-sm text-emerald-800">{state.success}</p>}
+      {state?.success && <p role="status" className="mt-2 text-sm text-sage-800">{state.success}</p>}
     </form>
   );
 }

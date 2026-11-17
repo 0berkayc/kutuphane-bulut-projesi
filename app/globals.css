@@ -1,10 +1,91 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ---------- Renk ölçekleri: kahve, krem/bej, ada çayı ---------- */
+@theme {
+  /* Kartlar ve formlar için krem zeminden bir ton açık "kâğıt" */
+  --color-paper: #fffdf9;
+
+  /* Ana renk: kahve (butonlar, bağlantılar, başlıklar) */
+  --color-coffee-50: #f7efe6;
+  --color-coffee-100: #eedfcb;
+  --color-coffee-200: #ddbf9c;
+  --color-coffee-300: #c79c6e;
+  --color-coffee-400: #b07a45;
+  --color-coffee-500: #946036;
+  --color-coffee-600: #7a4b2b;
+  --color-coffee-700: #5f3a23;
+  --color-coffee-800: #4a2e1e;
+  --color-coffee-900: #36221a;
+  --color-coffee-950: #221510;
+
+  /* Nötr: krem ve bej (zemin, kenarlık, ikincil metin). 500 ve üstü krem zeminde okunaklı kontrastta. */
+  --color-sand-50: #faf6ef;
+  --color-sand-100: #f3ebdf;
+  --color-sand-200: #e7daca;
+  --color-sand-300: #d5c3ad;
+  --color-sand-400: #a8927b;
+  --color-sand-500: #7d6853;
+  --color-sand-600: #665443;
+  --color-sand-700: #4f4135;
+  --color-sand-800: #3d3229;
+  --color-sand-900: #2b231d;
+  --color-sand-950: #1c1612;
+
+  /* Olumlu durumlar: müsait, zamanında iade, başarı mesajı */
+  --color-sage-50: #eef1e6;
+  --color-sage-100: #dde3cf;
+  --color-sage-200: #c3ccaf;
+  --color-sage-600: #5a6b45;
+  --color-sage-700: #4a5939;
+  --color-sage-800: #3c4830;
+  --color-sage-900: #2f3826;
+
+  /* Hata kırmızısı paletle uyumlu bir bordoya çekildi (sınıf adları aynı: red-*) */
+  --color-red-50: #f8ece8;
+  --color-red-100: #f1d9d2;
+  --color-red-200: #e4b8ac;
+  --color-red-700: #9a3b2e;
+  --color-red-800: #7e2f25;
 }
 
-body {
-  font-family: var(--font-sans), system-ui, sans-serif;
+/* ---------- Yazı tipleri (next/font değişkenleri layout.tsx'te tanımlı) ---------- */
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-literata), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+
+  /* Başlıklar ve kitap adları: kitap okumak için tasarlanmış serif */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    color: var(--color-coffee-950);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--color-coffee-200);
+    color: var(--color-coffee-950);
+  }
+
+  /* Klavye ile gezinirken görünür odak (form alanları kendi halkasını kullanır) */
+  :focus-visible {
+    outline: 2px solid var(--color-coffee-400);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

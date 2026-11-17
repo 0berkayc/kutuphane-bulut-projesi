@@ -38,12 +38,12 @@ export default async function EditBookPage(props: PageProps<"/admin/books/[id]/e
   return (
     <div className="max-w-2xl space-y-10">
       <div>
-        <Link href="/admin/books" className="text-sm text-stone-600 hover:text-emerald-800">
+        <Link href="/admin/books" className="text-sm text-sand-600 hover:text-coffee-800">
           ← Kitaplar
         </Link>
         <h2 className="mt-3 text-lg font-semibold">Kitabı düzenle</h2>
         {sp.created && (
-          <p role="status" className="mt-3 rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+          <p role="status" className="mt-3 rounded-lg bg-sage-50 px-3 py-2 text-sm text-sage-800">
             Kitap eklendi. Nüshalar aşağıda listelendi.
           </p>
         )}
@@ -66,9 +66,9 @@ export default async function EditBookPage(props: PageProps<"/admin/books/[id]/e
       <section>
         <h2 className="text-lg font-semibold">Nüshalar</h2>
         {book.copies.length === 0 ? (
-          <p className="mt-3 text-sm text-stone-500">Henüz nüsha yok.</p>
+          <p className="mt-3 text-sm text-sand-500">Henüz nüsha yok.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white text-sm">
+          <ul className="mt-3 divide-y divide-sand-200 rounded-xl border border-sand-200 bg-paper text-sm">
             {book.copies.map((copy) => {
               const loan = copy.loans[0];
               return (
@@ -77,13 +77,13 @@ export default async function EditBookPage(props: PageProps<"/admin/books/[id]/e
                     <span className="font-mono">{copy.code}</span>
                     <span className="ml-3">
                       {!copy.isActive ? (
-                        <span className="text-stone-500">Dolaşım dışı</span>
+                        <span className="text-sand-500">Dolaşım dışı</span>
                       ) : loan ? (
                         <span className="text-amber-800">
                           Ödünçte · {loan.user.name} · iade {formatDate(loan.dueDate)}
                         </span>
                       ) : (
-                        <span className="text-emerald-800">Müsait</span>
+                        <span className="text-sage-800">Müsait</span>
                       )}
                     </span>
                   </div>

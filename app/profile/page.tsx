@@ -42,16 +42,16 @@ export default async function ProfilePage(props: PageProps<"/profile">) {
     <div className="space-y-10">
       <div>
         <h1 className="text-2xl font-semibold">Profilim</h1>
-        <p className="mt-1 text-stone-600">
+        <p className="mt-1 text-sand-600">
           {user.name} · {user.email}
         </p>
-        <Link href="/profile/password" className="mt-2 inline-block text-sm text-emerald-800 underline">
+        <Link href="/profile/password" className="mt-2 inline-block text-sm text-coffee-800 underline">
           Şifre değiştir
         </Link>
       </div>
 
       {justBorrowed && (
-        <p role="status" className="rounded-md bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+        <p role="status" className="rounded-lg bg-sage-50 px-4 py-3 text-sm text-sage-900">
           <span className="font-medium">{justBorrowed.copy.book.title}</span> için{" "}
           <span className="font-mono">{justBorrowed.copy.code}</span> kodlu nüshayı ödünç aldın. Kitabı raftan
           alabilirsin. Son iade tarihi: {formatDate(justBorrowed.dueDate)}.
@@ -59,22 +59,22 @@ export default async function ProfilePage(props: PageProps<"/profile">) {
       )}
 
       <section className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-lg border border-stone-200 bg-white p-4">
-          <p className="text-sm text-stone-500">Elimdeki kitaplar</p>
+        <div className="rounded-xl border border-sand-200 bg-paper p-4">
+          <p className="text-sm text-sand-500">Elimdeki kitaplar</p>
           <p className="mt-1 text-2xl font-semibold">
-            {active.length} <span className="text-base font-normal text-stone-500">/ {MAX_ACTIVE_LOANS}</span>
+            {active.length} <span className="text-base font-normal text-sand-500">/ {MAX_ACTIVE_LOANS}</span>
           </p>
         </div>
-        <div className={`rounded-lg border p-4 ${blocked ? "border-red-200 bg-red-50" : "border-stone-200 bg-white"}`}>
-          <p className="text-sm text-stone-500">Ödenmemiş ceza</p>
+        <div className={`rounded-xl border p-4 ${blocked ? "border-red-200 bg-red-50" : "border-sand-200 bg-paper"}`}>
+          <p className="text-sm text-sand-500">Ödenmemiş ceza</p>
           <p className={`mt-1 text-2xl font-semibold ${blocked ? "text-red-700" : ""}`}>{formatTL(unpaidTotal)}</p>
           {blocked && <p className="mt-1 text-xs text-red-700">Ceza ödenene kadar yeni kitap alamazsın.</p>}
           {accruing > 0 && (
-            <p className="mt-1 text-xs text-stone-600">+ {formatTL(accruing)} birikmekte (iade edilince kesinleşir)</p>
+            <p className="mt-1 text-xs text-sand-600">+ {formatTL(accruing)} birikmekte (iade edilince kesinleşir)</p>
           )}
         </div>
-        <div className="rounded-lg border border-stone-200 bg-white p-4">
-          <p className="text-sm text-stone-500">Okuduğum kitaplar</p>
+        <div className="rounded-xl border border-sand-200 bg-paper p-4">
+          <p className="text-sm text-sand-500">Okuduğum kitaplar</p>
           <p className="mt-1 text-2xl font-semibold">{history.length}</p>
         </div>
       </section>
@@ -82,9 +82,9 @@ export default async function ProfilePage(props: PageProps<"/profile">) {
       <section>
         <h2 className="text-lg font-semibold">Elimdeki kitaplar</h2>
         {active.length === 0 ? (
-          <p className="mt-3 rounded-md border border-dashed border-stone-300 p-6 text-center text-stone-500">
+          <p className="mt-3 rounded-lg border border-dashed border-sand-300 p-6 text-center text-sand-500">
             Şu an ödünç aldığın kitap yok.{" "}
-            <Link href="/books" className="text-emerald-800 underline">
+            <Link href="/books" className="text-coffee-800 underline">
               Kitaplara göz at
             </Link>
           </p>
@@ -96,7 +96,7 @@ export default async function ProfilePage(props: PageProps<"/profile">) {
               const late = daysLate(loan.dueDate);
               const request = loan.extensionRequests[0];
               return (
-                <li key={loan.id} className="flex gap-4 rounded-lg border border-stone-200 bg-white p-4">
+                <li key={loan.id} className="flex gap-4 rounded-xl border border-sand-200 bg-paper p-4">
                   <div className="w-16 shrink-0">
                     <BookCover
                       title={book.title}
@@ -108,10 +108,10 @@ export default async function ProfilePage(props: PageProps<"/profile">) {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <Link href={`/books/${book.id}`} className="font-medium hover:text-emerald-800">
+                        <Link href={`/books/${book.id}`} className="font-medium hover:text-coffee-800">
                           {book.title}
                         </Link>
-                        <p className="text-sm text-stone-600">{book.author}</p>
+                        <p className="text-sm text-sand-600">{book.author}</p>
                       </div>
                       {late > 0 ? (
                         <span className="rounded-full bg-red-50 px-2.5 py-1 text-sm text-red-700">
@@ -122,7 +122,7 @@ export default async function ProfilePage(props: PageProps<"/profile">) {
                       ) : (
                         <span
                           className={`rounded-full px-2.5 py-1 text-sm ${
-                            left <= 7 ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-emerald-800"
+                            left <= 7 ? "bg-amber-50 text-amber-800" : "bg-sage-50 text-sage-800"
                           }`}
                         >
                           {left} gün kaldı
@@ -132,15 +132,15 @@ export default async function ProfilePage(props: PageProps<"/profile">) {
 
                     <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-3">
                       <div>
-                        <dt className="text-stone-500">Nüsha</dt>
+                        <dt className="text-sand-500">Nüsha</dt>
                         <dd className="font-mono">{loan.copy.code}</dd>
                       </div>
                       <div>
-                        <dt className="text-stone-500">Alış tarihi</dt>
+                        <dt className="text-sand-500">Alış tarihi</dt>
                         <dd>{formatDate(loan.borrowedAt)}</dd>
                       </div>
                       <div>
-                        <dt className="text-stone-500">Son iade tarihi</dt>
+                        <dt className="text-sand-500">Son iade tarihi</dt>
                         <dd>{formatDate(loan.dueDate)}</dd>
                       </div>
                     </dl>
@@ -153,11 +153,11 @@ export default async function ProfilePage(props: PageProps<"/profile">) {
 
                     <div className="mt-3 text-sm">
                       {loan.extended ? (
-                        <span className="text-stone-500">Süre bir kez uzatıldı.</span>
+                        <span className="text-sand-500">Süre bir kez uzatıldı.</span>
                       ) : request?.status === "PENDING" ? (
                         <span className="text-amber-800">Uzatma talebin onay bekliyor.</span>
                       ) : late > 0 ? (
-                        <span className="text-stone-500">Gecikmiş kitap için uzatma istenemez.</span>
+                        <span className="text-sand-500">Gecikmiş kitap için uzatma istenemez.</span>
                       ) : (
                         <>
                           <ActionButton
@@ -166,7 +166,7 @@ export default async function ProfilePage(props: PageProps<"/profile">) {
                             confirmText={`Uzatma talebi gönderilsin mi? Kütüphaneci onaylarsa süre ${EXTENSION_DAYS} gün uzar. Her ödünç için yalnızca bir kez talep edilebilir.`}
                           />
                           {request?.status === "REJECTED" && (
-                            <span className="ml-3 text-stone-500">Önceki talebin reddedildi.</span>
+                            <span className="ml-3 text-sand-500">Önceki talebin reddedildi.</span>
                           )}
                         </>
                       )}
@@ -182,29 +182,29 @@ export default async function ProfilePage(props: PageProps<"/profile">) {
       {unpaidFines.length > 0 && (
         <section>
           <h2 className="text-lg font-semibold">Ödenmemiş cezalar</h2>
-          <ul className="mt-3 divide-y divide-red-100 rounded-lg border border-red-200 bg-white">
+          <ul className="mt-3 divide-y divide-red-100 rounded-xl border border-red-200 bg-paper">
             {unpaidFines.map((fine) => (
               <li key={fine.id} className="flex items-center justify-between px-4 py-3 text-sm">
                 <div>
                   <p className="font-medium">{fine.loan.copy.book.title}</p>
-                  <p className="text-stone-600">{fine.daysLate} gün gecikme</p>
+                  <p className="text-sand-600">{fine.daysLate} gün gecikme</p>
                 </div>
                 <span className="font-semibold text-red-700">{formatTL(fine.amount)}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-sm text-stone-600">Ödemeyi kütüphaneciye elden yapabilirsin.</p>
+          <p className="mt-2 text-sm text-sand-600">Ödemeyi kütüphaneciye elden yapabilirsin.</p>
         </section>
       )}
 
       <section>
         <h2 className="text-lg font-semibold">Ödünç geçmişi</h2>
         {history.length === 0 ? (
-          <p className="mt-3 text-sm text-stone-500">Henüz iade ettiğin bir kitap yok.</p>
+          <p className="mt-3 text-sm text-sand-500">Henüz iade ettiğin bir kitap yok.</p>
         ) : (
-          <div className="mt-3 overflow-x-auto rounded-lg border border-stone-200 bg-white">
+          <div className="mt-3 overflow-x-auto rounded-xl border border-sand-200 bg-paper">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-stone-200 bg-stone-50 text-stone-600">
+              <thead className="border-b border-sand-200 bg-sand-50 text-sand-600">
                 <tr>
                   <th className="px-4 py-2 font-medium">Kitap</th>
                   <th className="px-4 py-2 font-medium">Alış</th>
@@ -212,22 +212,22 @@ export default async function ProfilePage(props: PageProps<"/profile">) {
                   <th className="px-4 py-2 font-medium">Ceza</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-100">
+              <tbody className="divide-y divide-sand-100">
                 {history.map((loan) => (
                   <tr key={loan.id}>
                     <td className="px-4 py-2">
                       <p className="font-medium">{loan.copy.book.title}</p>
-                      <p className="text-xs text-stone-500">{loan.copy.book.author}</p>
+                      <p className="text-xs text-sand-500">{loan.copy.book.author}</p>
                     </td>
                     <td className="px-4 py-2 whitespace-nowrap">{formatShortDate(loan.borrowedAt)}</td>
                     <td className="px-4 py-2 whitespace-nowrap">{loan.returnedAt && formatShortDate(loan.returnedAt)}</td>
                     <td className="px-4 py-2 whitespace-nowrap">
                       {loan.fine ? (
-                        <span className={loan.fine.paidAt ? "text-stone-600" : "text-red-700"}>
+                        <span className={loan.fine.paidAt ? "text-sand-600" : "text-red-700"}>
                           {formatTL(loan.fine.amount)} · {loan.fine.paidAt ? "ödendi" : "ödenmedi"}
                         </span>
                       ) : (
-                        <span className="text-stone-400">–</span>
+                        <span className="text-sand-400">–</span>
                       )}
                     </td>
                   </tr>

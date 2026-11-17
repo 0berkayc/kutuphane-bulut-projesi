@@ -18,20 +18,20 @@ type HistoryLoan = {
 
 // Bitmiş (iade edilmiş ya da iptal edilmiş) bir ödüncün durum etiketi
 function statusOf(loan: HistoryLoan): { label: string; className: string } {
-  if (loan.cancelledAt) return { label: "İptal edildi", className: "text-stone-500" };
+  if (loan.cancelledAt) return { label: "İptal edildi", className: "text-sand-500" };
   if (loan.returnedAt) {
     const late = daysLate(loan.dueDate, loan.returnedAt);
     return late > 0
       ? { label: `${late} gün geç iade`, className: "text-amber-800" }
-      : { label: "Zamanında iade", className: "text-emerald-800" };
+      : { label: "Zamanında iade", className: "text-sage-800" };
   }
   return { label: "Elinde", className: "" };
 }
 
 function Stat({ label, value, tone = "default" }: { label: string; value: string | number; tone?: "default" | "bad" }) {
   return (
-    <div className={`rounded-lg border p-4 ${tone === "bad" ? "border-red-200 bg-red-50" : "border-stone-200 bg-white"}`}>
-      <p className="text-sm text-stone-500">{label}</p>
+    <div className={`rounded-xl border p-4 ${tone === "bad" ? "border-red-200 bg-red-50" : "border-sand-200 bg-paper"}`}>
+      <p className="text-sm text-sand-500">{label}</p>
       <p className={`mt-1 text-2xl font-semibold ${tone === "bad" ? "text-red-700" : ""}`}>{value}</p>
     </div>
   );
@@ -94,11 +94,11 @@ export default async function AdminUserDetailPage(props: PageProps<"/admin/users
   return (
     <div className="space-y-10">
       <div>
-        <Link href="/admin/users" className="text-sm text-stone-600 hover:text-emerald-800">
+        <Link href="/admin/users" className="text-sm text-sand-600 hover:text-coffee-800">
           ← Kullanıcılar
         </Link>
         <h2 className="mt-3 text-xl font-semibold">{user.name}</h2>
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-sand-600">
           {user.email} · Üyelik: {formatDate(user.createdAt)}
         </p>
       </div>
@@ -114,9 +114,9 @@ export default async function AdminUserDetailPage(props: PageProps<"/admin/users
       <section>
         <h2 className="text-lg font-semibold">Elindeki kitaplar</h2>
         {activeLoans.length === 0 ? (
-          <p className="mt-3 text-sm text-stone-500">Şu an elinde kitap yok.</p>
+          <p className="mt-3 text-sm text-sand-500">Şu an elinde kitap yok.</p>
         ) : (
-          <ul className="mt-3 divide-y divide-stone-100 rounded-lg border border-stone-200 bg-white">
+          <ul className="mt-3 divide-y divide-sand-100 rounded-xl border border-sand-200 bg-paper">
             {activeLoans.map((loan) => (
               <AdminLoanRow key={loan.id} loan={loan} />
             ))}
@@ -125,7 +125,7 @@ export default async function AdminUserDetailPage(props: PageProps<"/admin/users
       </section>
 
       {unpaidFines.length > 0 && (
-        <section className="rounded-lg border border-red-200 bg-red-50/50 px-4 py-3">
+        <section className="rounded-xl border border-red-200 bg-red-50/50 px-4 py-3">
           <h2 className="text-sm font-medium text-red-800">Ödenmemiş cezalar</h2>
           <ul className="mt-2 space-y-2">
             {unpaidFines.map((fine) => (
@@ -138,15 +138,15 @@ export default async function AdminUserDetailPage(props: PageProps<"/admin/users
       <section>
         <h2 className="text-lg font-semibold">Ödünç geçmişi</h2>
         {historyTotal === 0 ? (
-          <p className="mt-3 text-sm text-stone-500">Henüz iade edilmiş ya da iptal edilmiş bir ödünç yok.</p>
+          <p className="mt-3 text-sm text-sand-500">Henüz iade edilmiş ya da iptal edilmiş bir ödünç yok.</p>
         ) : (
           <>
-            <p className="mt-1 text-sm text-stone-500">
+            <p className="mt-1 text-sm text-sand-500">
               {historyTotal} kayıt · Sayfa {page} / {totalPages}
             </p>
-            <div className="mt-3 overflow-x-auto rounded-lg border border-stone-200 bg-white">
+            <div className="mt-3 overflow-x-auto rounded-xl border border-sand-200 bg-paper">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-stone-200 bg-stone-50 text-stone-600">
+                <thead className="border-b border-sand-200 bg-sand-50 text-sand-600">
                   <tr>
                     <th className="px-4 py-2 font-medium">Kitap</th>
                     <th className="px-4 py-2 font-medium">Nüsha</th>
@@ -157,32 +157,32 @@ export default async function AdminUserDetailPage(props: PageProps<"/admin/users
                     <th className="px-4 py-2 font-medium">Ceza</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-100">
+                <tbody className="divide-y divide-sand-100">
                   {history.map((loan) => {
                     const status = statusOf(loan);
                     return (
                       <tr key={loan.id}>
                         <td className="px-4 py-2">
                           <p className="font-medium">{loan.copy.book.title}</p>
-                          <p className="text-xs text-stone-500">{loan.copy.book.author}</p>
+                          <p className="text-xs text-sand-500">{loan.copy.book.author}</p>
                         </td>
                         <td className="px-4 py-2 font-mono text-xs">{loan.copy.code}</td>
                         <td className="whitespace-nowrap px-4 py-2">{formatShortDate(loan.borrowedAt)}</td>
                         <td className="whitespace-nowrap px-4 py-2">
                           {formatShortDate(loan.dueDate)}
-                          {loan.extended && <span className="ml-1 text-xs text-stone-500">(uzatıldı)</span>}
+                          {loan.extended && <span className="ml-1 text-xs text-sand-500">(uzatıldı)</span>}
                         </td>
                         <td className="whitespace-nowrap px-4 py-2">
-                          {loan.returnedAt ? formatShortDate(loan.returnedAt) : <span className="text-stone-400">–</span>}
+                          {loan.returnedAt ? formatShortDate(loan.returnedAt) : <span className="text-sand-400">–</span>}
                         </td>
                         <td className={`whitespace-nowrap px-4 py-2 ${status.className}`}>{status.label}</td>
                         <td className="whitespace-nowrap px-4 py-2">
                           {loan.fine ? (
-                            <span className={loan.fine.paidAt ? "text-stone-600" : "text-red-700"}>
+                            <span className={loan.fine.paidAt ? "text-sand-600" : "text-red-700"}>
                               {formatTL(loan.fine.amount)} · {loan.fine.paidAt ? "ödendi" : "ödenmedi"}
                             </span>
                           ) : (
-                            <span className="text-stone-400">–</span>
+                            <span className="text-sand-400">–</span>
                           )}
                         </td>
                       </tr>

@@ -10,7 +10,7 @@ const PAGE_SIZE = 20;
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 const field =
-  "rounded-md border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700";
+  "rounded-lg border border-sand-300 bg-paper px-3 py-2 text-sm outline-none focus:border-coffee-700 focus:ring-1 focus:ring-coffee-700";
 
 export default async function BooksPage(props: PageProps<"/books">) {
   await requireUser();
@@ -93,24 +93,24 @@ export default async function BooksPage(props: PageProps<"/books">) {
             </option>
           ))}
         </select>
-        <button type="submit" className="rounded-md bg-emerald-800 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-900">
+        <button type="submit" className="rounded-full bg-coffee-800 px-4 py-2 text-sm font-medium text-coffee-50 hover:bg-coffee-900">
           Ara
         </button>
         {filtered && (
-          <Link href="/books" className="text-sm text-stone-600 underline">
+          <Link href="/books" className="text-sm text-sand-600 underline">
             Filtreyi temizle
           </Link>
         )}
       </form>
 
-      <p className="mt-4 text-sm text-stone-500">
+      <p className="mt-4 text-sm text-sand-500">
         {total === 0
           ? "0 kitap bulundu"
           : `${total} kitaptan ${from}–${to} arası gösteriliyor · Sayfa ${page} / ${totalPages}`}
       </p>
 
       {books.length === 0 ? (
-        <p className="mt-6 rounded-md border border-dashed border-stone-300 p-8 text-center text-stone-500">
+        <p className="mt-6 rounded-lg border border-dashed border-sand-300 p-8 text-center text-sand-500">
           Aramanla eşleşen kitap yok.
         </p>
       ) : (

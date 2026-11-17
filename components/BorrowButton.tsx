@@ -9,14 +9,14 @@ export default function BorrowButton({ bookId }: { bookId: number }) {
   return (
     <form action={action}>
       {state?.error && (
-        <p role="alert" className="mb-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p role="alert" className="mb-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
           {state.error}
         </p>
       )}
       <button
         type="submit"
         disabled={pending}
-        className="rounded-md bg-emerald-800 px-5 py-2 text-sm font-medium text-white hover:bg-emerald-900 disabled:opacity-60"
+        className="rounded-full bg-coffee-800 px-5 py-2 text-sm font-medium text-coffee-50 hover:bg-coffee-900 disabled:opacity-60"
       >
         {pending ? "İşleniyor..." : "Ödünç al"}
       </button>

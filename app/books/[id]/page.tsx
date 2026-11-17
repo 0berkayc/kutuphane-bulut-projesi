@@ -41,7 +41,7 @@ export default async function BookDetailPage(props: PageProps<"/books/[id]">) {
 
   return (
     <div>
-      <Link href="/books" className="text-sm text-stone-600 hover:text-emerald-800">
+      <Link href="/books" className="text-sm text-sand-600 hover:text-coffee-800">
         ← Tüm kitaplar
       </Link>
 
@@ -49,6 +49,7 @@ export default async function BookDetailPage(props: PageProps<"/books/[id]">) {
         <div className="mx-auto w-48 md:w-full">
           <BookCover
             title={book.title}
+            author={book.author}
             coverUrl={book.coverUrl}
             categoryId={book.categoryId}
             categoryName={book.category.name}
@@ -56,25 +57,25 @@ export default async function BookDetailPage(props: PageProps<"/books/[id]">) {
         </div>
 
         <div>
-          <p className="text-sm text-stone-500">{book.category.name}</p>
+          <p className="text-sm text-sand-500">{book.category.name}</p>
           <h1 className="mt-1 text-3xl font-semibold leading-tight">{book.title}</h1>
-          <p className="mt-1 text-lg text-stone-600">{book.author}</p>
+          <p className="mt-1 text-lg text-sand-600">{book.author}</p>
 
-          {book.description && <p className="mt-4 max-w-prose text-stone-700">{book.description}</p>}
+          {book.description && <p className="mt-4 max-w-prose text-sand-700">{book.description}</p>}
 
-          <div className="mt-6 rounded-lg border border-stone-200 bg-white p-4">
-            <p className="text-sm text-stone-500">Durum</p>
+          <div className="mt-6 rounded-xl border border-sand-200 bg-paper p-4">
+            <p className="text-sm text-sand-500">Durum</p>
             {total === 0 ? (
               <p className="mt-1 font-medium">Dolaşımda nüsha yok</p>
             ) : available > 0 ? (
-              <p className="mt-1 font-medium text-emerald-800">
+              <p className="mt-1 font-medium text-sage-800">
                 {total} nüshadan {available} tanesi müsait
               </p>
             ) : (
               <>
                 <p className="mt-1 font-medium text-amber-800">Tüm nüshalar ödünçte</p>
                 {nextAvailable && (
-                  <p className="text-sm text-stone-600">
+                  <p className="text-sm text-sand-600">
                     Tahmini müsait olma tarihi: {formatDate(nextAvailable)}
                   </p>
                 )}
@@ -90,7 +91,7 @@ export default async function BookDetailPage(props: PageProps<"/books/[id]">) {
             </div>
           </div>
 
-          <div className="mt-4 rounded-lg bg-stone-100 p-4 text-sm text-stone-700">
+          <div className="mt-4 rounded-lg bg-sand-100 p-4 text-sm text-sand-700">
             <p className="font-medium">Ödünç alma kuralları</p>
             <ul className="mt-2 list-inside list-disc space-y-1">
               <li>Süre {LOAN_DAYS} gündür.</li>
@@ -102,9 +103,9 @@ export default async function BookDetailPage(props: PageProps<"/books/[id]">) {
 
           <h2 className="mt-8 font-medium">Nüshalar</h2>
           {book.copies.length === 0 ? (
-            <p className="mt-2 text-sm text-stone-500">Henüz nüsha eklenmemiş.</p>
+            <p className="mt-2 text-sm text-sand-500">Henüz nüsha eklenmemiş.</p>
           ) : (
-            <ul className="mt-2 divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white text-sm">
+            <ul className="mt-2 divide-y divide-sand-200 rounded-xl border border-sand-200 bg-paper text-sm">
               {book.copies.map((copy) => {
                 const due = copy.loans[0]?.dueDate;
                 return (
@@ -113,7 +114,7 @@ export default async function BookDetailPage(props: PageProps<"/books/[id]">) {
                     {due ? (
                       <span className="text-amber-800">Ödünçte · iade: {formatDate(due)}</span>
                     ) : (
-                      <span className="text-emerald-800">Müsait</span>
+                      <span className="text-sage-800">Müsait</span>
                     )}
                   </li>
                 );

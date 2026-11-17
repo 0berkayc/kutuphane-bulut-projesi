@@ -7,13 +7,13 @@ import { pendingRequestWhere } from "@/lib/requests";
 
 function Stat({ label, value, tone = "default", href }: { label: string; value: string | number; tone?: "default" | "warn" | "bad"; href?: string }) {
   const tones = {
-    default: "border-stone-200 bg-white",
+    default: "border-sand-200 bg-paper",
     warn: "border-amber-200 bg-amber-50",
     bad: "border-red-200 bg-red-50",
   };
   const body = (
-    <div className={`rounded-lg border p-4 ${tones[tone]}`}>
-      <p className="text-sm text-stone-500">{label}</p>
+    <div className={`rounded-xl border p-4 ${tones[tone]}`}>
+      <p className="text-sm text-sand-500">{label}</p>
       <p className="mt-1 text-2xl font-semibold">{value}</p>
     </div>
   );
@@ -59,24 +59,24 @@ export default async function AdminHome() {
       <section>
         <h2 className="text-lg font-semibold">En çok geciken ödünçler</h2>
         {overdueList.length === 0 ? (
-          <p className="mt-3 rounded-md border border-dashed border-stone-300 p-6 text-center text-stone-500">
+          <p className="mt-3 rounded-lg border border-dashed border-sand-300 p-6 text-center text-sand-500">
             Geciken ödünç yok.
           </p>
         ) : (
-          <ul className="mt-3 divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white">
+          <ul className="mt-3 divide-y divide-sand-200 rounded-xl border border-sand-200 bg-paper">
             {overdueList.map((loan) => {
               const late = daysLate(loan.dueDate);
               return (
                 <li key={loan.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
                   <div>
                     <p className="font-medium">{loan.copy.book.title}</p>
-                    <p className="text-stone-600">
+                    <p className="text-sand-600">
                       {loan.user.name} · <span className="font-mono">{loan.copy.code}</span>
                     </p>
                   </div>
                   <div className="text-right">
                     <p className="text-red-700">{late} gün gecikti · {formatTL(fineFor(late))}</p>
-                    <p className="text-xs text-stone-500">Son iade: {formatDate(loan.dueDate)}</p>
+                    <p className="text-xs text-sand-500">Son iade: {formatDate(loan.dueDate)}</p>
                   </div>
                 </li>
               );

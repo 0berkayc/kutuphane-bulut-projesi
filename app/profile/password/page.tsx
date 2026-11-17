@@ -9,11 +9,11 @@ export default async function PasswordPage() {
 
   return (
     <div className="max-w-sm">
-      <Link href="/profile" className="text-sm text-stone-600 hover:text-emerald-800">
+      <Link href="/profile" className="text-sm text-sand-600 hover:text-coffee-800">
         ← Profilim
       </Link>
       <h1 className="mt-3 text-2xl font-semibold">Şifre değiştir</h1>
-      <p className="mt-1 text-sm text-stone-600">
+      <p className="mt-1 text-sm text-sand-600">
         Şifreni değiştirdiğinde diğer cihazlardaki oturumların kapanır.
       </p>
       <div className="mt-6">

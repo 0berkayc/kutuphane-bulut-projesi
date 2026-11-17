@@ -17,7 +17,7 @@ export default function AdminLoanRow({ loan }: Props) {
     <li className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-sm">
       <div>
         <p className="font-medium">{title}</p>
-        <p className="text-stone-600">
+        <p className="text-sand-600">
           <span className="font-mono">{loan.copy.code}</span> · son iade {formatDate(loan.dueDate)}
         </p>
       </div>
@@ -27,7 +27,7 @@ export default function AdminLoanRow({ loan }: Props) {
             {late} gün gecikti · {formatTL(fineFor(late))}
           </span>
         ) : (
-          <span className={left <= 7 ? "text-amber-800" : "text-emerald-800"}>
+          <span className={left <= 7 ? "text-amber-800" : "text-sage-800"}>
             {left === 0 ? "Son gün bugün" : `${left} gün kaldı`}
           </span>
         )}

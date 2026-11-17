@@ -13,7 +13,7 @@ type Props = {
 };
 
 const field =
-  "w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700";
+  "w-full rounded-lg border border-sand-300 bg-paper px-3 py-2 text-sm outline-none focus:border-coffee-700 focus:ring-1 focus:ring-coffee-700";
 const label = "mb-1 block text-sm font-medium";
 
 export default function BookForm({ action, categories, initial, showCopies = false, submitLabel }: Props) {
@@ -33,10 +33,10 @@ export default function BookForm({ action, categories, initial, showCopies = fal
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {state?.error && (
-        <p role="alert" className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700">{state.error}</p>
+        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{state.error}</p>
       )}
       {state?.success && (
-        <p role="status" className="rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800">{state.success}</p>
+        <p role="status" className="rounded-lg bg-sage-50 px-3 py-2 text-sm text-sage-800">{state.success}</p>
       )}
 
       <div>
@@ -55,19 +55,19 @@ export default function BookForm({ action, categories, initial, showCopies = fal
             <option key={c.id} value={c.id}>{c.name}</option>
           ))}
         </select>
-        <p className="mt-1 text-xs text-stone-500">Listede yoksa Kitaplar sayfasından yeni tür ekleyebilirsin.</p>
+        <p className="mt-1 text-xs text-sand-500">Listede yoksa Kitaplar sayfasından yeni tür ekleyebilirsin.</p>
       </div>
       {showCopies && (
         <div>
           <label htmlFor="copies" className={label}>Nüsha sayısı</label>
           <input id="copies" name="copies" type="number" min={1} max={20} defaultValue={1} required className={`${field} w-32`} />
-          <p className="mt-1 text-xs text-stone-500">Her nüshaya otomatik benzersiz bir kod verilir (ör. KTP-0030).</p>
+          <p className="mt-1 text-xs text-sand-500">Her nüshaya otomatik benzersiz bir kod verilir (ör. KTP-0030).</p>
         </div>
       )}
       <div>
         <label htmlFor="coverUrl" className={label}>Kapak resmi adresi (isteğe bağlı)</label>
         <input id="coverUrl" name="coverUrl" type="url" placeholder="https://..." defaultValue={initial?.coverUrl ?? ""} className={field} />
-        <p className="mt-1 text-xs text-stone-500">Boş bırakılırsa türe göre renkli bir kapak çizilir.</p>
+        <p className="mt-1 text-xs text-sand-500">Boş bırakılırsa türe göre renkli bir kapak çizilir.</p>
       </div>
       <div>
         <label htmlFor="description" className={label}>Açıklama (isteğe bağlı)</label>
@@ -76,7 +76,7 @@ export default function BookForm({ action, categories, initial, showCopies = fal
       <button
         type="submit"
         disabled={pending}
-        className="rounded-md bg-emerald-800 px-5 py-2 text-sm font-medium text-white hover:bg-emerald-900 disabled:opacity-60"
+        className="rounded-full bg-coffee-800 px-5 py-2 text-sm font-medium text-coffee-50 hover:bg-coffee-900 disabled:opacity-60"
       >
         {pending ? "Kaydediliyor..." : submitLabel}
       </button>
