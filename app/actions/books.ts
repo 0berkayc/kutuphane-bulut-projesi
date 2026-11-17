@@ -39,9 +39,9 @@ function parseBook(formData: FormData): { error: string } | { data: BookInput } 
   if (coverUrl) {
     try {
       const url = new URL(coverUrl);
-      if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error();
+      if (url.protocol !== "https:") throw new Error();
     } catch {
-      return { error: "Kapak adresi geçerli bir http(s) bağlantısı olmalı." };
+      return { error: "Kapak adresi https:// ile başlayan geçerli bir bağlantı olmalı." };
     }
   }
   return {

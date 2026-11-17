@@ -25,6 +25,11 @@ export async function borrowBook(bookId: number, _prev: BorrowState, _formData: 
   try {
     // Kontrol, nüsha seçimi ve kayıt tek veritabanı işleminde yapılır
     code = await prisma.$transaction(async (tx) => {
+      // Aynı üyenin eş zamanlı iki isteği "en fazla 3 kitap" sınırını aşmasın diye üye başına kilit alınır.
+      // İkinci istek, birincinin işlemi bitene kadar burada bekler ve sonra güncel durumu görür.
+      // Kilit işlem bitince kendiliğinden kalkar.
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(${user.id}::bigint)`;
+
       const blocker = await borrowBlocker(tx, user.id, bookId);
       if (blocker) throw new BorrowError(blocker);
 

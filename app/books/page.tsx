@@ -16,7 +16,7 @@ export default async function BooksPage(props: PageProps<"/books">) {
   await requireUser();
 
   const sp = await props.searchParams;
-  const q = (first(sp.q) ?? "").trim();
+  const q = (first(sp.q) ?? "").trim().slice(0, 100);
   const categoryParam = Number(first(sp.category));
   const categoryId = Number.isInteger(categoryParam) && categoryParam > 0 ? categoryParam : undefined;
   const pageParam = Number(first(sp.page));

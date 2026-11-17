@@ -15,7 +15,7 @@ export default async function AdminUsersPage(props: PageProps<"/admin/users">) {
   await requireAdmin();
 
   const sp = await props.searchParams;
-  const q = (first(sp.q) ?? "").trim();
+  const q = (first(sp.q) ?? "").trim().slice(0, 100);
 
   const users = await prisma.user.findMany({
     where: {

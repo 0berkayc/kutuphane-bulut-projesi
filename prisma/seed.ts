@@ -9,12 +9,28 @@ const prisma = new PrismaClient({ adapter });
 
 const DAY = 24 * 60 * 60 * 1000;
 
+// .env.example'daki yer tutucular gerçek şifre olarak kabul edilmez
+const PLACEHOLDER_PASSWORDS = ["degistir_beni", "buraya_kendi_sifren"];
+const MIN_ADMIN_PASSWORD_LENGTH = 12;
 
 async function main() {
+  // Deneme üyeleri ve ödünçleri yalnızca açıkça istenirse oluşur (geliştirme). Varsayılan: kapalı.
+  // Bulutta bu değişken tanımlanmaz ya da false olur, böylece bilinen şifreli hesaplar oluşmaz.
+  const demo = process.env.SEED_DEMO_DATA === "true";
+
   const adminEmail = process.env.ADMIN_EMAIL;
   const adminPassword = process.env.ADMIN_PASSWORD;
   if (!adminEmail || !adminPassword) {
     throw new Error("ADMIN_EMAIL ve ADMIN_PASSWORD .env dosyasında tanımlı olmalı.");
+  }
+  if (PLACEHOLDER_PASSWORDS.includes(adminPassword)) {
+    throw new Error("ADMIN_PASSWORD hâlâ örnek değerde. .env dosyasında kendi şifreni belirle.");
+  }
+  if (!demo && adminPassword.length < MIN_ADMIN_PASSWORD_LENGTH) {
+    throw new Error(
+      `ADMIN_PASSWORD en az ${MIN_ADMIN_PASSWORD_LENGTH} karakter olmalı. ` +
+        "(Yerel geliştirmede kısa şifre için .env dosyasına SEED_DEMO_DATA=true ekleyebilirsin.)",
+    );
   }
 
   // 1) Admin hesabı (yalnızca seed ile oluşur, kayıt ekranından admin açılamaz)
@@ -54,10 +70,15 @@ async function main() {
       });
     }
   }
-
   console.log(`${addedBooks} yeni kitap eklendi (katalogda toplam ${BOOKS.length} kitap tanımlı).`);
 
-  // 4) Deneme üyeleri (sadece geliştirme içindir, bulutta kullanılmayacak)
+  if (!demo) {
+    console.log("Deneme üyeleri ve ödünçleri atlandı (SEED_DEMO_DATA=true değil).");
+    console.log("Seed tamamlandı.");
+    return;
+  }
+
+  // 4) Deneme üyeleri (yalnızca geliştirme: bilinen şifre!)
   const demoHash = await bcrypt.hash("uye12345", 10);
   const demoUsers = [];
   for (const [name, email] of [
@@ -101,7 +122,7 @@ async function main() {
     });
   }
 
-  console.log("Seed tamamlandı.");
+  console.log("Seed tamamlandı (deneme verisiyle).");
 }
 
 main()

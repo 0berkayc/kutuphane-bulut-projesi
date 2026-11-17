@@ -44,6 +44,7 @@ export async function register(_prev: AuthState, formData: FormData): Promise<Au
   const keep = { name, email };
 
   if (name.length < 2) return { ...keep, error: "Ad soyad en az 2 karakter olmalı." };
+  if (name.length > 100) return { ...keep, error: "Ad soyad en fazla 100 karakter olabilir." };
   const emailError = validateEmail(email);
   if (emailError) return { ...keep, error: emailError };
   if (password.length < 8) return { ...keep, error: "Şifre en az 8 karakter olmalı." };
@@ -78,8 +79,11 @@ export async function login(_prev: AuthState, formData: FormData): Promise<AuthS
   const wait = await checkLock(key);
   if (wait > 0) return locked(wait, { email });
 
-  const user = await prisma.user.findUnique({ where: { email } });
-  const ok = await bcrypt.compare(password, user?.passwordHash ?? getDummyHash());
+  // Geçerli bir şifre/e-posta bu sınırları aşamaz (kayıtta aynı sınırlar var). Aşırı uzun girdi
+  // veritabanına ve bcrypt'e hiç ulaşmadan hatalı sayılır, deneme sınırına da dahil edilir.
+  const invalidInput = email.length > 254 || tooLong(password);
+  const user = invalidInput ? null : await prisma.user.findUnique({ where: { email } });
+  const ok = invalidInput ? false : await bcrypt.compare(password, user?.passwordHash ?? getDummyHash());
 
   if (!user || !ok) {
     const lockSeconds = await recordFailure(key);
@@ -116,7 +120,7 @@ export async function changePassword(_prev: AuthState, formData: FormData): Prom
   if (next === current) return { error: "Yeni şifre mevcut şifreyle aynı olamaz." };
 
   const row = await prisma.user.findUnique({ where: { id: user.id }, select: { passwordHash: true } });
-  const ok = row ? await bcrypt.compare(current, row.passwordHash) : false;
+  const ok = row && !tooLong(current) ? await bcrypt.compare(current, row.passwordHash) : false;
   if (!ok) {
     const lockSeconds = await recordFailure(key);
     if (lockSeconds > 0) return locked(lockSeconds);
