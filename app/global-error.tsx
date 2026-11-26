@@ -20,6 +20,8 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
             >
               Tekrar dene
             </button>
+            {/* Kök düzen çöktüğünde çalışır; tam sayfa yenilemesi için bilerek <a> kullanılır */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/" className="rounded-full border border-sand-300 px-4 py-2 text-sm font-medium hover:bg-sand-100">
               Ana sayfa
             </a>

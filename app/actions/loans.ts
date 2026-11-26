@@ -15,6 +15,8 @@ function isUniqueViolation(e: unknown) {
   return typeof e === "object" && e !== null && (e as { code?: unknown }).code === "P2002";
 }
 
+// useActionState imzası gereği ilk iki parametre verilir ama kullanılmaz
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export async function borrowBook(bookId: number, _prev: BorrowState, _formData: FormData): Promise<BorrowState> {
   // Her işlemde yetki yeniden kontrol edilir (sayfadaki kontrole güvenilmez)
   const user = await requireUser();

@@ -8,7 +8,8 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
   if (request.nextUrl.pathname.startsWith("/admin") && session.role !== "ADMIN") {
-    return NextResponse.redirect(new URL("/forbidden", request.url));
+    // Yönlendirme yerine rewrite: adres değişmez, 403 sayfası gerçek 403 durum koduyla döner.
+    return NextResponse.rewrite(new URL("/forbidden", request.url), { status: 403 });
   }
   return NextResponse.next();
 }
