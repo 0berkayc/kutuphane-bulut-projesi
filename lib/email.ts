@@ -22,6 +22,11 @@ export function validateEmail(email: string): string | null {
 
   if (email.length > MAX_TOTAL) return `E-posta adresi en fazla ${MAX_TOTAL} karakter olabilir.`;
 
+  // Türkçe ve diğer ASCII dışı harfler: e-posta sağlayıcıları (Gmail vb.) bunlara izin vermez
+  if (/[^\x00-\x7F]/.test(email)) {
+    return "E-posta adresinde Türkçe karakter (ç, ğ, ı, ö, ş, ü) kullanılamaz.";
+  }
+
   const parts = email.split("@");
   if (parts.length !== 2) return generic;
   const [local, domain] = parts;
