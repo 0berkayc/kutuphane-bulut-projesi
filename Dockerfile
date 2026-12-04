@@ -3,6 +3,8 @@
 
 # 1) Bağımlılıklar (package dosyaları değişmedikçe önbellekten gelir)
 FROM node:22-slim AS deps
+# Prisma CLI (migrate aşaması) OpenSSL sürümünü denetler; slim imajda yok
+RUN apt-get update -y && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -10,7 +12,9 @@ RUN npm ci
 # 2) Derleme
 FROM deps AS build
 COPY . .
-ENV NEXT_TELEMETRY_DISABLED=1
+# Telemetri ve Prisma'nın güncelleme bildirimi kapalı (sürüm bilerek sabitlendi)
+ENV NEXT_TELEMETRY_DISABLED=1 \
+    PRISMA_HIDE_UPDATE_MESSAGE=true
 # Prisma istemcisi üretilir. prisma.config.ts DATABASE_URL okur ama generate bağlanmaz;
 # derleme sırasında gerçek şifre gerekmesin diye yer tutucu verilir (imaja gizli bilgi girmez).
 RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" npx prisma generate
