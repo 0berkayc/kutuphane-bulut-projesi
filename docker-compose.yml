@@ -1,11 +1,12 @@
-# Aşama 1: yalnızca veritabanı. Web servisi Dockerize edilince eklenecek.
+# Üç servis: db (PostgreSQL), migrate (tabloları ve kataloğu hazırlar, sonra kapanır), web (Next.js)
+# Yerelde yalnızca veritabanı için:  docker compose up -d db
+# Tüm sistem için:                   docker compose up -d --build
 services:
   db:
     image: postgres:16
     container_name: kutuphane-db
     restart: unless-stopped
-    # .env içindeki TÜM değişkenleri (SESSION_SECRET, ADMIN_PASSWORD...) konteynere aktarmak yerine
-    # yalnızca veritabanının ihtiyacı olanları veriyoruz. ${...} değerleri .env dosyasından okunur.
+    # .env içindeki TÜM değişkenleri aktarmak yerine yalnızca veritabanının ihtiyacı olanları veriyoruz.
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -15,6 +16,45 @@ services:
       - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build:
+      context: .
+      target: migrate
+    image: kutuphane-migrate
+    container_name: kutuphane-migrate
+    env_file: .env
+    environment:
+      # Konteynerler birbirine servis adıyla ulaşır: localhost değil "db"
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  web:
+    build:
+      context: .
+      target: runner
+    image: kutuphane-web
+    container_name: kutuphane-web
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    ports:
+      # Yerelde 3000, Azure'da .env içinde WEB_PORT=80
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
 volumes:
   pgdata:

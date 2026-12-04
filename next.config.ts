@@ -28,12 +28,17 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Docker için: çalışmak için gereken dosyaları .next/standalone altında tek klasörde toplar
+  output: "standalone",
+  // Proje kökü açıkça verilir (üst klasördeki başka bir package-lock.json'ı kök sanmasın)
+  outputFileTracingRoot: process.cwd(),
   poweredByHeader: false, // "X-Powered-By: Next.js" bilgisini gizle
   devIndicators: false, // geliştirme modunda sol alttaki Next.js simgesini gizle (production'da zaten yok)
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
   turbopack: {
+    root: process.cwd(),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

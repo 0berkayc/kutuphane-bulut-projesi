@@ -1,0 +1,12 @@
+# İmaja girmemesi gerekenler: gizli bilgiler, yerel derleme çıktıları, büyük ve gereksiz dosyalar
+.env*
+!.env.example
+node_modules
+.next
+generated
+.git
+docs
+tests
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store
