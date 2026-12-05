@@ -1,0 +1,225 @@
+{
+  "target": "http://13.61.135.22",
+  "bookId": 40,
+  "bookTitle": "Ben, Robot",
+  "n": 30,
+  "totalMs": 898,
+  "holders": 1,
+  "success": 1,
+  "rejected": 29,
+  "unexpected": 0,
+  "messages": {
+    "başka bir üye tarafından alındı": 1,
+    "müsait nüshası yok": 28
+  },
+  "outcomes": [
+    {
+      "user": 1,
+      "result": "başarılı",
+      "ms": 195
+    },
+    {
+      "user": 2,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "başka bir üye tarafından alındı",
+      "ms": 239
+    },
+    {
+      "user": 3,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 724
+    },
+    {
+      "user": 4,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 894
+    },
+    {
+      "user": 5,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 894
+    },
+    {
+      "user": 6,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 714
+    },
+    {
+      "user": 7,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 893
+    },
+    {
+      "user": 8,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 768
+    },
+    {
+      "user": 9,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 380
+    },
+    {
+      "user": 10,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 844
+    },
+    {
+      "user": 11,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 871
+    },
+    {
+      "user": 12,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 893
+    },
+    {
+      "user": 13,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 893
+    },
+    {
+      "user": 14,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 839
+    },
+    {
+      "user": 15,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 843
+    },
+    {
+      "user": 16,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 871
+    },
+    {
+      "user": 17,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 842
+    },
+    {
+      "user": 18,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 870
+    },
+    {
+      "user": 19,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 848
+    },
+    {
+      "user": 20,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 847
+    },
+    {
+      "user": 21,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 889
+    },
+    {
+      "user": 22,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 841
+    },
+    {
+      "user": 23,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 891
+    },
+    {
+      "user": 24,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 889
+    },
+    {
+      "user": 25,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 890
+    },
+    {
+      "user": 26,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 866
+    },
+    {
+      "user": 27,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 889
+    },
+    {
+      "user": 28,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 887
+    },
+    {
+      "user": 29,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 888
+    },
+    {
+      "user": 30,
+      "result": "reddedildi",
+      "status": 200,
+      "message": "müsait nüshası yok",
+      "ms": 887
+    }
+  ]
+}

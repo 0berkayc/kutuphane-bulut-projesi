@@ -81,6 +81,44 @@ Uygulama http://localhost:3000 adresinde açılır. Admin hesabı `.env` içinde
 
 Uygulama açılırken bu değerleri denetler (`instrumentation.ts`, `lib/env.ts`). Eksik ya da hatalı değer varsa sunucu başlamaz ve terminalde nedenini yazar.
 
+## Docker ile çalıştırma (bulut dağıtımı)
+
+`docker-compose.yml` üç servis tanımlar: `db` (PostgreSQL 16, veri `pgdata` biriminde saklanır), `migrate` (tabloları oluşturur ve kataloğu/yöneticiyi yükler, sonra çıkar) ve `web` (Next.js, `/api/health` ile sağlık denetimi). `web`, veritabanı sağlıklı ve `migrate` başarıyla bitmeden başlamaz.
+
+```bash
+cp .env.example .env     # değerleri doldur (güçlü parola, SESSION_SECRET, WEB_PORT=80)
+docker compose up -d --build
+docker compose ps        # db ve web "healthy" olmalı
+curl http://localhost/api/health
+```
+
+Veritabanı yalnızca `127.0.0.1:5432`'ye bağlanır, internete açılmaz. Güncelleme için `git pull && docker compose up -d --build`; veriyi sıfırlamak için `docker compose down -v`.
+
+### AWS EC2 kurulumu
+
+Uygulama AWS EC2 üzerinde (Ubuntu, 2 vCPU, 4 GB RAM, eu-north-1) Docker Compose ile çalışır:
+
+1. Güvenlik grubu: 22 (SSH) yalnızca kendi IP'den, 80 (HTTP) herkese açık.
+2. Sunucuda Docker, Compose eklentisi ve git kurulur; kullanıcı `docker` grubuna eklenir.
+3. Özel depo, salt okunur bir deploy anahtarıyla klonlanır.
+4. `.env` sunucuda oluşturulur (`chmod 600`), gizli değerler depoya girmez.
+5. Sabit adres için Elastic IP bağlanır; `docker compose up -d --build` ile uygulama açılır.
+
+Sınırlama: Alan adı ve sertifika kullanılmadığı için trafik HTTP üzerindendir, bu yüzden `COOKIE_SECURE=false`. Gerçek kullanımda önüne HTTPS sonlandıran bir ters vekil (Caddy/nginx) konmalı ve `COOKIE_SECURE=true` yapılmalıdır.
+
+## Performans testleri
+
+`tests/` altındaki betikler çalışan bir sunucuya karşı ölçüm yapar; sonuçlar `tests/results/` altına yazılır.
+
+```bash
+BASE_URL=http://SUNUCU node tests/load-test.mjs            # LEVELS=10,50,100 DURATION=30
+BASE_URL=http://SUNUCU BOOK_ID=40 node tests/race-test.mjs # 30 üye aynı anda tek nüshayı almaya çalışır
+BASE_URL=http://SUNUCU node tests/pagination-test.mjs      # sayfalama/arama yanıt süreleri
+npx tsx prisma/seed-bulk.ts                                 # kataloğu 1000 kitaba çıkarır (BULK_REMOVE=true ile geri alır)
+```
+
+Not: bu betikler test üyeleri kaydeder; sunucudaki veriyi sıfırlamak için `docker compose down -v` kullanılabilir.
+
 ## Sağlık kontrolü
 
 `GET /api/health` uygulama ve veritabanı ayaktaysa `200` ve `{"status":"ok","database":"ok",...}` döner; veritabanına ulaşılamazsa `503` döner. Giriş gerektirmez.

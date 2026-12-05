@@ -1,0 +1,191 @@
+{
+  "target": "http://localhost:3000",
+  "bookId": 74,
+  "n": 30,
+  "totalMs": 292,
+  "success": 1,
+  "rejected": 0,
+  "unexpected": 29,
+  "messages": {},
+  "outcomes": [
+    {
+      "user": 1,
+      "result": "başarılı",
+      "ms": 87
+    },
+    {
+      "user": 2,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 259
+    },
+    {
+      "user": 3,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 286
+    },
+    {
+      "user": 4,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 287
+    },
+    {
+      "user": 5,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 286
+    },
+    {
+      "user": 6,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 290
+    },
+    {
+      "user": 7,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 289
+    },
+    {
+      "user": 8,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 288
+    },
+    {
+      "user": 9,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 289
+    },
+    {
+      "user": 10,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 288
+    },
+    {
+      "user": 11,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 277
+    },
+    {
+      "user": 12,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 273
+    },
+    {
+      "user": 13,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 289
+    },
+    {
+      "user": 14,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 284
+    },
+    {
+      "user": 15,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 289
+    },
+    {
+      "user": 16,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 283
+    },
+    {
+      "user": 17,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 284
+    },
+    {
+      "user": 18,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 286
+    },
+    {
+      "user": 19,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 288
+    },
+    {
+      "user": 20,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 288
+    },
+    {
+      "user": 21,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 286
+    },
+    {
+      "user": 22,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 287
+    },
+    {
+      "user": 23,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 287
+    },
+    {
+      "user": 24,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 286
+    },
+    {
+      "user": 25,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 286
+    },
+    {
+      "user": 26,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 287
+    },
+    {
+      "user": 27,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 287
+    },
+    {
+      "user": 28,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 287
+    },
+    {
+      "user": 29,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 285
+    },
+    {
+      "user": 30,
+      "result": "beklenmeyen",
+      "status": 200,
+      "ms": 287
+    }
+  ]
+}

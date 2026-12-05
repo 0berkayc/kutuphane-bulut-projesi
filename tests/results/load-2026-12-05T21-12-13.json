@@ -1,0 +1,211 @@
+{
+  "target": "http://13.61.135.22",
+  "duration": 30,
+  "paths": [
+    "/api/health",
+    "/",
+    "/books",
+    "/books?page=3",
+    "/books?q=dune",
+    "/books/1",
+    "/profile"
+  ],
+  "date": "2026-12-05T21:12:13.923Z",
+  "results": [
+    {
+      "concurrency": 10,
+      "seconds": 30.3,
+      "requests": 1308,
+      "rps": 43.1,
+      "errors": 0,
+      "errorRate": 0,
+      "errorKinds": {},
+      "avgMs": 231,
+      "p50Ms": 190,
+      "p95Ms": 502,
+      "p99Ms": 757,
+      "maxMs": 903,
+      "perPath": {
+        "/api/health": {
+          "avgMs": 196,
+          "p50Ms": 164,
+          "p95Ms": 425,
+          "p99Ms": 762,
+          "maxMs": 846
+        },
+        "/": {
+          "avgMs": 227,
+          "p50Ms": 190,
+          "p95Ms": 486,
+          "p99Ms": 771,
+          "maxMs": 881
+        },
+        "/books/1": {
+          "avgMs": 231,
+          "p50Ms": 186,
+          "p95Ms": 535,
+          "p99Ms": 764,
+          "maxMs": 903
+        },
+        "/books": {
+          "avgMs": 251,
+          "p50Ms": 210,
+          "p95Ms": 573,
+          "p99Ms": 765,
+          "maxMs": 875
+        },
+        "/books?page=3": {
+          "avgMs": 253,
+          "p50Ms": 214,
+          "p95Ms": 541,
+          "p99Ms": 776,
+          "maxMs": 897
+        },
+        "/profile": {
+          "avgMs": 219,
+          "p50Ms": 182,
+          "p95Ms": 481,
+          "p99Ms": 746,
+          "maxMs": 775
+        },
+        "/books?q=dune": {
+          "avgMs": 237,
+          "p50Ms": 196,
+          "p95Ms": 502,
+          "p99Ms": 738,
+          "maxMs": 879
+        }
+      }
+    },
+    {
+      "concurrency": 50,
+      "seconds": 30.7,
+      "requests": 2367,
+      "rps": 77.1,
+      "errors": 0,
+      "errorRate": 0,
+      "errorKinds": {},
+      "avgMs": 642,
+      "p50Ms": 525,
+      "p95Ms": 1413,
+      "p99Ms": 1670,
+      "maxMs": 2230,
+      "perPath": {
+        "/api/health": {
+          "avgMs": 441,
+          "p50Ms": 317,
+          "p95Ms": 1071,
+          "p99Ms": 1578,
+          "maxMs": 1693
+        },
+        "/books?q=dune": {
+          "avgMs": 664,
+          "p50Ms": 529,
+          "p95Ms": 1391,
+          "p99Ms": 1620,
+          "maxMs": 1716
+        },
+        "/": {
+          "avgMs": 644,
+          "p50Ms": 524,
+          "p95Ms": 1362,
+          "p99Ms": 1718,
+          "maxMs": 2230
+        },
+        "/books": {
+          "avgMs": 677,
+          "p50Ms": 554,
+          "p95Ms": 1462,
+          "p99Ms": 1630,
+          "maxMs": 1974
+        },
+        "/profile": {
+          "avgMs": 672,
+          "p50Ms": 542,
+          "p95Ms": 1418,
+          "p99Ms": 1684,
+          "maxMs": 1777
+        },
+        "/books?page=3": {
+          "avgMs": 679,
+          "p50Ms": 543,
+          "p95Ms": 1456,
+          "p99Ms": 1690,
+          "maxMs": 1973
+        },
+        "/books/1": {
+          "avgMs": 715,
+          "p50Ms": 612,
+          "p95Ms": 1492,
+          "p99Ms": 1679,
+          "maxMs": 1751
+        }
+      }
+    },
+    {
+      "concurrency": 100,
+      "seconds": 32.6,
+      "requests": 1721,
+      "rps": 52.8,
+      "errors": 0,
+      "errorRate": 0,
+      "errorKinds": {},
+      "avgMs": 1801,
+      "p50Ms": 1770,
+      "p95Ms": 3039,
+      "p99Ms": 3311,
+      "maxMs": 4657,
+      "perPath": {
+        "/api/health": {
+          "avgMs": 1645,
+          "p50Ms": 1637,
+          "p95Ms": 2933,
+          "p99Ms": 3209,
+          "maxMs": 3254
+        },
+        "/": {
+          "avgMs": 1837,
+          "p50Ms": 1796,
+          "p95Ms": 3114,
+          "p99Ms": 3458,
+          "maxMs": 3756
+        },
+        "/books": {
+          "avgMs": 1838,
+          "p50Ms": 1813,
+          "p95Ms": 3026,
+          "p99Ms": 3301,
+          "maxMs": 3533
+        },
+        "/profile": {
+          "avgMs": 1802,
+          "p50Ms": 1754,
+          "p95Ms": 3053,
+          "p99Ms": 3302,
+          "maxMs": 3541
+        },
+        "/books?q=dune": {
+          "avgMs": 1800,
+          "p50Ms": 1774,
+          "p95Ms": 2999,
+          "p99Ms": 3313,
+          "maxMs": 3529
+        },
+        "/books?page=3": {
+          "avgMs": 1830,
+          "p50Ms": 1808,
+          "p95Ms": 3015,
+          "p99Ms": 3486,
+          "maxMs": 3543
+        },
+        "/books/1": {
+          "avgMs": 1858,
+          "p50Ms": 1768,
+          "p95Ms": 3110,
+          "p99Ms": 3337,
+          "maxMs": 4657
+        }
+      }
+    }
+  ]
+}

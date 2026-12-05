@@ -1,0 +1,53 @@
+{
+  "target": "http://13.61.135.22",
+  "totalBooks": 100,
+  "pages": 5,
+  "repeat": 40,
+  "rows": [
+    {
+      "name": "Liste, 1. sayfa",
+      "path": "/books",
+      "avgMs": 183,
+      "p50Ms": 171,
+      "p95Ms": 232,
+      "maxMs": 590,
+      "bad": 0
+    },
+    {
+      "name": "Liste, orta sayfa (3.)",
+      "path": "/books?page=3",
+      "avgMs": 168,
+      "p50Ms": 165,
+      "p95Ms": 210,
+      "maxMs": 381,
+      "bad": 0
+    },
+    {
+      "name": "Liste, son sayfa (5.)",
+      "path": "/books?page=5",
+      "avgMs": 176,
+      "p50Ms": 172,
+      "p95Ms": 200,
+      "maxMs": 428,
+      "bad": 0
+    },
+    {
+      "name": "Arama (dune)",
+      "path": "/books?q=dune",
+      "avgMs": 153,
+      "p50Ms": 149,
+      "p95Ms": 182,
+      "maxMs": 221,
+      "bad": 0
+    },
+    {
+      "name": "Tür filtresi + sayfa 2",
+      "path": "/books?category=1&page=2",
+      "avgMs": 165,
+      "p50Ms": 166,
+      "p95Ms": 206,
+      "maxMs": 251,
+      "bad": 0
+    }
+  ]
+}
