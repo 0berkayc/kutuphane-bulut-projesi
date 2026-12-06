@@ -1,4 +1,4 @@
-# 📚 Bulut Tabanlı Kütüphane Ödünç Takip ve Kitap Öneri Sistemi
+# Bulut Tabanlı Kütüphane Ödünç Takip ve Kitap Öneri Sistemi
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
@@ -18,17 +18,17 @@ Kütüphanedeki kitap, nüsha, üye ve ödünç kayıtlarını web arayüzünden
 
 ## İçindekiler
 
-1. [Öne çıkanlar](#-öne-çıkanlar)
-2. [Mimari](#-mimari)
-3. [Nasıl çalışır?](#-nasıl-çalışır)
-4. [Veri modeli](#-veri-modeli)
-5. [Deneysel sonuçlar](#-deneysel-sonuçlar)
-6. [Özellikler ve kurallar](#-özellikler-ve-kurallar)
-7. [Teknolojiler](#-teknolojiler)
-8. [Yerelde çalıştırma](#-yerelde-çalıştırma)
-9. [Docker ile çalıştırma ve bulut dağıtımı](#-docker-ile-çalıştırma-ve-bulut-dağıtımı)
-10. [Testleri çalıştırma](#-testleri-çalıştırma)
-11. [Sınırlamalar ve gelecek çalışmalar](#-sınırlamalar-ve-gelecek-çalışmalar)
+1. [Öne çıkanlar](#öne-çıkanlar)
+2. [Mimari](#mimari)
+3. [Nasıl çalışır?](#nasıl-çalışır)
+4. [Veri modeli](#veri-modeli)
+5. [Deneysel sonuçlar](#deneysel-sonuçlar)
+6. [Özellikler ve kurallar](#özellikler-ve-kurallar)
+7. [Teknolojiler](#teknolojiler)
+8. [Yerelde çalıştırma](#yerelde-çalıştırma)
+9. [Docker ile çalıştırma ve bulut dağıtımı](#docker-ile-çalıştırma-ve-bulut-dağıtımı)
+10. [Testleri çalıştırma](#testleri-çalıştırma)
+11. [Sınırlamalar ve gelecek çalışmalar](#sınırlamalar-ve-gelecek-çalışmalar)
 
 ---
 
@@ -49,7 +49,7 @@ Kütüphanedeki kitap, nüsha, üye ve ödünç kayıtlarını web arayüzünden
 
 ```mermaid
 flowchart LR
-    U["👤 Kullanıcı / Yönetici<br/>(tarayıcı)"]
+    U["Kullanıcı / Yönetici<br/>(tarayıcı)"]
     subgraph AWS["☁️ AWS · eu-north-1"]
       SG["Güvenlik grubu<br/>80 herkese · 22 yalnızca yönetici IP"]
       subgraph VM["EC2 sanal makinesi · Ubuntu · 2 vCPU · 4 GB · Elastic IP"]
@@ -68,7 +68,7 @@ flowchart LR
     DB --- VOL
 ```
 
-**Başlatma sırası** (`docker-compose.yml`): `db` sağlıklı olur → `migrate` şemayı ve başlangıç verisini yükleyip çıkar → `web` başlar ve `/api/health` ile kendini denetler. Veritabanı yalnızca `127.0.0.1` adresinde dinler; internete açılmaz.
+**Başlatma sırası** (`docker-compose.yml`): `db` sağlıklı olur → `migrate` şemayı ve başlangıç verisini yükleyip çıkar → `web` başlar ve `/api/health` ile kendini denetler. Veritabanı portu ana makinede yalnızca `127.0.0.1:5432` adresine bağlıdır, dış ağa açılmaz açılmaz, uygulama erişimi Docker iç köprü ağı üzerinden yapılır.   
 
 ---
 
@@ -355,7 +355,7 @@ Uygulama açılırken bu değerleri denetler ([`lib/env.ts`](lib/env.ts)); eksik
 
 ---
 
-## 🐳 Docker ile çalıştırma ve bulut dağıtımı
+## Docker ile çalıştırma ve bulut dağıtımı
 
 ```bash
 cp .env.example .env              # parola, SESSION_SECRET, WEB_PORT=80 değerlerini doldur
@@ -376,7 +376,7 @@ Güncelleme: `git pull && docker compose up -d --build` · Veriyi sıfırlama: `
 
 ---
 
-## 🧪 Testleri çalıştırma
+## Testleri çalıştırma
 
 Betikler çalışan bir sunucuya karşı ölçüm yapar ve sonuçları `tests/results/` altına yazar.
 
