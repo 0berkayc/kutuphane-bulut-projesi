@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 
-// Sağlık kontrolü: Docker, Azure ve yük testi uygulamanın ve veritabanının ayakta olduğunu buradan anlar.
+// Sağlık kontrolü: Docker, AWS ve yük testi uygulamanın ve veritabanının ayakta olduğunu buradan anlar.
 // Giriş gerektirmez ve kişisel veri döndürmez. Veritabanına ulaşılamazsa 503 döner.
 export async function GET() {
   const started = Date.now();
